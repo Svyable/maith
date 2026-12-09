@@ -1,3 +1,4 @@
+import { asgerAaboeQuestions } from "./asger-aaboe";
 // Nobel Laureates (additional batch 1)
 import { stevenWeinbergQuestions } from "./steven-weinberg";
 // Nobel Laureates (batch 3 - key equations)
@@ -794,6 +795,7 @@ import { albertGuQuestions } from "./albert-gu";
 import { triDaoQuestions } from "./tri-dao";
 
 export const allThinkerQuestions: Question[] = [
+  ...asgerAaboeQuestions,
   ...thomasGilbertQuestions,
   ...evgenyLifshitzQuestions,
   ...mishaBialyQuestions,

@@ -1,0 +1,49 @@
+name: MacTutor Coverage Census
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/audit-mactutor-coverage.ts'
+      - '.github/workflows/mactutor-coverage.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mactutor-coverage-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+      - run: bun install --frozen-lockfile
+      - name: Scan public indexes and reconcile MasterMinds
+        run: bun scripts/audit-mactutor-coverage.ts > /tmp/mactutor-coverage.json
+      - name: Report coverage counts
+        run: |
+          python - <<'PY'
+          import json, os
+          with open('/tmp/mactutor-coverage.json') as f:
+              report = json.load(f)
+          keys = ('archiveCount', 'chronologicalCount', 'alphabeticalCount', 'registryCount', 'totals')
+          summary = {key: report[key] for key in keys}
+          print(json.dumps(summary, indent=2))
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as f:
+              f.write('## MacTutor coverage census\n\n')
+              f.write('\x60\x60\x60json\n' + json.dumps(summary, indent=2) + '\n\x60\x60\x60\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mactutor-coverage-${{ github.sha }}
+          path: /tmp/mactutor-coverage.json
+          retention-days: 30
+          if-no-files-found: error

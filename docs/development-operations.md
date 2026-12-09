@@ -63,3 +63,9 @@ Do not automatically build on it. Inspect the exact diff first.
 - Revert planning artifacts or unintended repository mutations.
 - Preserve a legitimate code/database fix only after it is represented and reviewed as ordinary GitHub-tracked work.
 - Continue subsequent work through GitHub only.
+
+## Dual deployment and comparison
+
+The owner controls publication to https://maith.lovable.app/ (stable A). GitHub Pages at https://svyable.github.io/maith/ is the intended development comparison B; do not call it live until an actual deployment and smoke test succeed. Both consume GitHub-tracked source; do not invoke Lovable authoring. Record the exact SHA, corpus version, backend environment and tested routes for each release. Pages needs a project-path Vite base, router basename, correct public asset and service-worker URLs, and a deep-link refresh strategy. Preserve production-root routing and production canonical SEO metadata; do not index the experimental duplicate site. Test login redirects, guest play, MasterMinds, deep links and mobile before publishing. Do not expose server secrets or point a development experiment at production writes without explicit environment isolation. A side-by-side comparison is not a randomized A/B experiment; for measured tests assign cohorts, define a metric and use equivalent data and conditions.
+
+For the MacTutor MasterMinds coverage program, see [mactutor-masterminds.md](./mactutor-masterminds.md).
