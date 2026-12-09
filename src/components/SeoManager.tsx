@@ -2,6 +2,7 @@ import { useContext, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { LocaleContext } from '@/contexts/LocaleContext';
 import { APP_PATHS } from '@/config/site-navigation';
+import { IS_PAGES_COMPARISON } from '@/config/comparison';
 import {
   OG_LOCALES,
   SOCIAL_IMAGE,
@@ -56,7 +57,7 @@ function applySeo(
   schema: ReturnType<typeof buildRouteSchemaData>,
 ) {
   const canonical = canonicalUrl(pathname);
-  const robots = seo.indexable
+  const robots = !IS_PAGES_COMPARISON && seo.indexable
     ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
     : 'noindex, nofollow';
 

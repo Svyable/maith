@@ -2,17 +2,20 @@
 import { createClient } from '@supabase/supabase-js';
 import type { Database } from './types';
 import { brokeredPreviewStorage } from './previewAuthStorage';
+import { IS_PAGES_COMPARISON } from '@/config/comparison';
 
-const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
-const SUPABASE_PUBLISHABLE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+const SUPABASE_URL = IS_PAGES_COMPARISON ? "https://maith-pages.invalid" : import.meta.env.VITE_SUPABASE_URL;
+const SUPABASE_PUBLISHABLE_KEY = IS_PAGES_COMPARISON ? "guest-preview-disabled" : import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 
 // Import the supabase client like this:
 // import { supabase } from "@/integrations/supabase/client";
 
 export const supabase = createClient<Database>(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
   auth: {
-    storage: brokeredPreviewStorage(),
-    persistSession: true,
-    autoRefreshToken: true,
-  }
+    storage: IS_PAGES_COMPARISON ? undefined : brokeredPreviewStorage(),
+    persistSession: !IS_PAGES_COMPARISON,
+    autoRefreshToken: !IS_PAGES_COMPARISON,
+    detectSessionInUrl: !IS_PAGES_COMPARISON,
+  },
+  ...(IS_PAGES_COMPARISON ? { global: { fetch: async () => { throw new Error('Network access disabled in guest comparison'); } } } : {}),
 });

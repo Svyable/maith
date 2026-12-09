@@ -103,7 +103,7 @@ const uniqueRoutes = Array.from(
 
 for (const { path, seo, breadcrumbs } of uniqueRoutes) {
   const canonical = canonicalUrl(path);
-  const robots = seo.indexable
+  const robots = process.env.MAITH_PAGES !== "1" && seo.indexable
     ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
     : 'noindex, nofollow';
 
