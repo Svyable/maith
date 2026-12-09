@@ -1,0 +1,84 @@
+name: GitHub Pages comparison
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-comparison-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+      - run: bun install --frozen-lockfile
+      - name: Build isolated Pages artifact
+        env:
+          VITE_SUPABASE_URL: https://maith-pages.invalid
+          VITE_SUPABASE_PUBLISHABLE_KEY: guest-preview-disabled
+        run: bun run build:pages
+      - name: Browser smoke test (mobile viewport)
+        run: |
+          set -euo pipefail
+          prefix="$RUNNER_TEMP/maith-pages-smoke"
+          npm install --prefix "$prefix" --no-audit --no-fund playwright@1.56.1
+          node "$prefix/node_modules/playwright/cli.js" install --with-deps chromium
+          bunx vite preview --mode pages --host 127.0.0.1 --port 4173 > /tmp/maith-pages-preview.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:4173/maith/ >/dev/null; then break; fi
+            sleep 1
+          done
+          PLAYWRIGHT_PACKAGE_JSON="$prefix/package.json" node scripts/smoke-pages.mjs
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: dist
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+      contents: read
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - name: Deploy Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Verify published revision
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+          EXPECTED_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          base="${PAGE_URL%/}"
+          for attempt in {1..12}; do
+            if curl -fsS "$base/release.json" | jq -e --arg sha "$EXPECTED_SHA" '.commit == $sha and .environment == "pages-guest"' >/dev/null; then
+              curl -fsS "$base/thinkers/asger-aaboe/" | grep -q 'noindex, nofollow'
+              echo "Verified deployed comparison $EXPECTED_SHA at $base/"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Published revision could not be verified."
+          exit 1
