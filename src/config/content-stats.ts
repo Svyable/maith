@@ -4,7 +4,7 @@ export const CONTENT_COUNTS = {
   "standardQuestions": 1171,
   "vaultQuestions": 64,
   "glossaryTerms": 488,
-  "thinkers": 651,
+  "thinkers": 652,
   "vaultEntries": 74,
   "equations": 480
 } as const;

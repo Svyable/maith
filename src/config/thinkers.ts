@@ -20,6 +20,20 @@ export interface ThinkerMeta {
 
 export const THINKERS: ThinkerMeta[] = [
   {
+    slug: "asger-aaboe",
+    name: "Asger Aaboe",
+    archetype: "The Astronomical Historian",
+    emoji: "📜",
+    era: "1922–2007",
+    domain: "History of Mathematics and Astronomy",
+    fields: ['math'],
+    description: "Reconstruction of ancient astronomical computation from Babylonian cuneiform tablets, including planetary periods, lunar tables and numerical algorithms.",
+    color: "accent",
+    tagline: "Recover the mathematics hidden in ancient astronomical records.",
+    era_group: "modern",
+    funFact: "Aaboe studied al-Kashi’s iterative method for computing the sine of one degree.",
+  },
+  {
     slug: "evgeny-lifshitz",
     name: "Evgeny Lifshitz",
     archetype: "The Continuum Theorist",
