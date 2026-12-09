@@ -20,6 +20,86 @@ export interface ThinkerMeta {
 
 export const THINKERS: ThinkerMeta[] = [
   {
+    "slug": "shreeram-abhyankar",
+    "name": "Shreeram Shankar Abhyankar",
+    "era": "1930–2012",
+    "domain": "Algebraic Geometry",
+    "archetype": "The Singularity Resolver",
+    "emoji": "🧮",
+    "description": "Algebraic surfaces, resolution of singularities in positive characteristic, valuation theory and polynomial algebra.",
+    "tagline": "Study what happens when equations produce singular spaces.",
+    "era_group": "modern",
+    "funFact": "His Harvard doctoral work concerned local uniformization of algebraic surfaces over modular ground fields.",
+    "fields": [
+      "math"
+    ],
+    "color": "accent"
+  },
+  {
+    "slug": "lars-ahlfors",
+    "name": "Lars Ahlfors",
+    "era": "1907–1996",
+    "domain": "Complex Analysis",
+    "archetype": "The Conformal Analyst",
+    "emoji": "🌀",
+    "description": "Complex function theory, covering surfaces, value distribution, and conformal and quasiconformal mapping.",
+    "tagline": "Understand how complex functions reshape regions while preserving local geometry.",
+    "era_group": "modern",
+    "funFact": "He was among the first recipients of the Fields Medal.",
+    "fields": [
+      "math"
+    ],
+    "color": "accent"
+  },
+  {
+    "slug": "alexander-craig-aitken",
+    "name": "Alexander Craig Aitken",
+    "era": "1895–1967",
+    "domain": "Numerical Analysis & Statistics",
+    "archetype": "The Convergence Accelerator",
+    "emoji": "📈",
+    "description": "Numerical extrapolation, interpolation, least squares with correlated errors, and matrix theory.",
+    "tagline": "Extract the limit from a slowly improving sequence.",
+    "era_group": "modern",
+    "funFact": "He studied at Edinburgh after teaching at his former school in New Zealand.",
+    "fields": [
+      "math"
+    ],
+    "color": "accent"
+  },
+  {
+    "slug": "alcuin-of-york",
+    "name": "Alcuin of York",
+    "era": "c. 735–804",
+    "domain": "Mathematical Education",
+    "archetype": "The Keeper of Learning",
+    "emoji": "📜",
+    "description": "Medieval mathematical instruction in arithmetic, geometry and astronomy, and transmission of scholarly texts through Carolingian schools.",
+    "tagline": "Keep mathematical knowledge alive through teaching and transmission.",
+    "era_group": "ancient",
+    "funFact": "He led Charlemagne’s Palace School and later worked at Tours.",
+    "fields": [
+      "math"
+    ],
+    "color": "accent"
+  },
+  {
+    "slug": "apollonius-of-perga",
+    "name": "Apollonius of Perga",
+    "era": "c. 262–190 BCE",
+    "domain": "Geometry & Conic Sections",
+    "archetype": "The Conic Geometer",
+    "emoji": "📐",
+    "description": "Systematic geometry of ellipses, parabolas and hyperbolas, with extensive results on tangents and properties of conic sections.",
+    "tagline": "Discover the curves that emerge when a plane meets a cone.",
+    "era_group": "ancient",
+    "funFact": "His treatise Conics established terminology still used in geometry.",
+    "fields": [
+      "math"
+    ],
+    "color": "accent"
+  },
+  {
     slug: "asger-aaboe",
     name: "Asger Aaboe",
     archetype: "The Astronomical Historian",

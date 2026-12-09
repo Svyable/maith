@@ -51,6 +51,17 @@ export function nameKeys(name: string): string[] {
 const verified: Record<string, string> = {
   Aaboe: 'asger-aaboe',
   Abel: 'niels-henrik-abel',
+  "Agnesi": 'maria-gaetana-agnesi',
+  "Archimedes": 'archimedes-of-syracuse',
+  "Aristotle": 'aristotle',
+  "Aryabhata_I": 'aryabhata',
+  "Ampere": 'andre-marie-ampere',
+  "Al-Khwarizmi": 'muhammad-al-khwarizmi',
+  "Abhyankar": 'shreeram-abhyankar',
+  "Ahlfors": 'lars-ahlfors',
+  "Aitken": 'alexander-craig-aitken',
+  "Alcuin": 'alcuin-of-york',
+  "Apollonius": 'apollonius-of-perga',
 };
 
 async function readIndex(page: string): Promise<Map<string, Entry>> {
