@@ -2,6 +2,8 @@ import { EXTERNAL_LINKS } from './site-navigation';
 
 export const EXPEDITION_START_URL = EXTERNAL_LINKS.alphabet.url + '#/atlas/euler-identity?lens=experiments';
 
+export const INFINITY_EXPEDITION_URL = EXTERNAL_LINKS.alphabet.url + '#/atlas/euclidean-algorithm?lens=experiments';
+
 export const UNIVERSE_URL = EXTERNAL_LINKS.alphabet.url + '#/universe';
 
 const experiments = {
@@ -18,6 +20,6 @@ export function relatedExperiments(breakdown:TopicBreakdown) {
   return Object.entries(experiments).flatMap(([topic,experiment])=>{
     const stat=breakdown[topic];
     if (!stat || !Number.isSafeInteger(stat.total) || !Number.isSafeInteger(stat.correct) || stat.total<=0 || stat.correct<0 || stat.correct>stat.total) return [];
-    return [{topic,...experiment,correct:stat.correct,total:stat.total,href:EXTERNAL_LINKS.alphabet.url+'#/atlas/'+experiment.objectId+'?lens=experiments',graphHref:UNIVERSE_URL+'?node='+encodeURIComponent('object:'+experiment.objectId)}];
+    return [{topic,...experiment,correct:stat.correct,total:stat.total,href:EXTERNAL_LINKS.alphabet.url+'#/atlas/'+experiment.objectId+'?lens=experiments',graphHref:UNIVERSE_URL+'?node='+encodeURIComponent('object:'+experiment.objectId),readingHref:EXTERNAL_LINKS.alphabet.url+'#/library?'+new URLSearchParams({object:experiment.objectId}).toString()}];
   }).sort((a,b)=>(b.total-b.correct)-(a.total-a.correct)||b.total-a.total||a.topic.localeCompare(b.topic));
 }
