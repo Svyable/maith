@@ -24,6 +24,7 @@ import {
   checkAnswer,
   getEliminatedOptions,
 } from '@/domain/quiz/service';
+import { fetchFocusedQuestions } from '@/domain/quiz/focused-practice';
 import type { QuestionLoadProgress } from '@/content/question-loaders';
 
 export type { PublicQuestion, CheckResult, QuizState } from '@/domain/quiz';
@@ -39,7 +40,8 @@ export function useQuiz(selectedTopics: string[] = [], difficulties: Difficulty[
   const initQuiz = useCallback(async (
     topics: string[],
     diffs: Difficulty[],
-    mode: 'standard' | 'diagnostic' = 'standard',
+    mode: 'standard' | 'diagnostic' | 'focus' = 'standard',
+    conceptId?: string,
   ) => {
     const requestId = ++requestIdRef.current;
     setState(buildInitialState());
@@ -57,7 +59,9 @@ export function useQuiz(selectedTopics: string[] = [], difficulties: Difficulty[
       const questionDifficulties = diffs.map(toQuestionDifficulty);
       const questions = mode === 'diagnostic'
         ? fetchDiagnosticQuestions(pool, topics, questionDifficulties)
-        : fetchQuestions(pool, topics, questionDifficulties, DEFAULT_QUIZ_CAP);
+        : mode === 'focus'
+          ? fetchFocusedQuestions(pool, conceptId ?? '', questionDifficulties)
+          : fetchQuestions(pool, topics, questionDifficulties, DEFAULT_QUIZ_CAP);
 
       setState((prev) => ({ ...prev, currentQuestions: questions, loading: false, loadingProgress: null }));
     } catch {
@@ -125,6 +129,10 @@ export function useQuiz(selectedTopics: string[] = [], difficulties: Difficulty[
     [initQuiz],
   );
 
+  const restartFocus = useCallback((topics:string[], conceptId:string, diffs:Difficulty[]) => {
+    initQuiz(topics, diffs, 'focus', conceptId);
+  }, [initQuiz]);
+
   const practiceUnresolved = useCallback(() => {
     setState((prev) => {
       const unresolved = [
@@ -159,6 +167,7 @@ export function useQuiz(selectedTopics: string[] = [], difficulties: Difficulty[
     endQuiz,
     restartQuiz,
     restartDiagnostic,
+    restartFocus,
     practiceUnresolved,
     totalQuestions: state.currentQuestions.length,
   };

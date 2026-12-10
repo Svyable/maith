@@ -15,6 +15,7 @@ import { resolveQuizTopics } from '@/domain/quiz';
 import { t } from '@/i18n';
 import { Button } from '@/components/ui/button';
 import { LEARNING_JOURNEY_MAP } from '@/config/learning-journeys';
+import { resolveFocus, FOCUS_CAP } from '@/domain/quiz/focused-practice';
 import { APP_PATHS } from '@/config/site-navigation';
 
 type Screen = 'home' | 'quiz' | 'results';
@@ -40,6 +41,9 @@ const Index = () => {
   const requestedTopic = searchParams.get('topic');
   const requestedField = searchParams.get('field');
   const requestedDiagnostic = searchParams.get('diagnostic');
+  const requestedConcept = searchParams.get('concept');
+  const focus = !requestedDiagnostic ? resolveFocus(requestedConcept) : undefined;
+  const focusRequested = !requestedDiagnostic && requestedConcept !== null;
   const diagnosticJourney = requestedDiagnostic
     ? LEARNING_JOURNEY_MAP[requestedDiagnostic]
     : undefined;
@@ -77,6 +81,7 @@ const Index = () => {
     endQuiz,
     restartQuiz,
     restartDiagnostic,
+    restartFocus,
     practiceUnresolved,
     totalQuestions,
   } = useQuiz(selectedTopics, selectedDifficulties);
@@ -145,6 +150,18 @@ const Index = () => {
     }
   }, [diagnosticJourney, requestedTopic, requestedField, startJourneyDiagnostic]);
 
+  const startFocused = () => {
+    if (!focus) return;
+    const diffs:Difficulty[] = ['EASY','HARD','SOTA'];
+    setSelectedTopics(focus.topics);
+    setSelectedField('all');
+    setSelectedDifficulties(diffs);
+    resetSession();
+    setScreen('quiz');
+    restartFocus(focus.topics, focus.concept.id, diffs);
+  };
+  const leaveFocus = () => { setScreen('home'); navigate(APP_PATHS.home); };
+
   const handleNext = useCallback(() => {
     nextQuestion();
     resetTimer();
@@ -204,7 +221,16 @@ const Index = () => {
       <main className="relative z-10 flex-1 px-4 py-6 max-w-lg md:max-w-3xl lg:max-w-5xl mx-auto w-full">
         <Suspense fallback={<div className="min-h-48" aria-hidden="true" />}>
         <AnimatePresence mode="wait">
-          {screen === 'home' && (
+          {screen === 'home' && focusRequested && (
+            <section className="mx-auto max-w-lg space-y-4 rounded-2xl border border-primary/30 bg-card p-6">
+              <p className="text-xs font-bold tracking-widest text-primary">FOCUSED CONCEPT PRACTICE</p>
+              <h1 className="text-2xl font-display font-bold">{focus?.concept.label ?? 'Unknown concept'}</h1>
+              <p className="text-sm text-muted-foreground">{focus ? `Practice up to ${FOCUS_CAP} questions with this exact primary concept tag across available difficulties. A short round is evidence, not a mastery certificate.` : 'This concept is not an active practice target.'}</p>
+              {focus&&<Button onClick={startFocused}>Start focused practice</Button>}
+              <Button variant="outline" onClick={leaveFocus}>Back to standard practice</Button>
+            </section>
+          )}
+          {screen === 'home' && !focusRequested && (
             <HomeScreen
               selectedTopics={selectedTopics}
               onToggleTopic={toggleTopic}
@@ -249,7 +275,7 @@ const Index = () => {
                   >
                     {t('quiz.backToSetup')}
                   </Button>
-                  <Button onClick={diagnosticJourney ? startJourneyDiagnostic : startQuiz}>
+                  <Button onClick={diagnosticJourney ? startJourneyDiagnostic : focus ? startFocused : startQuiz}>
                     {t('quiz.retry')}
                   </Button>
                 </div>
@@ -257,8 +283,12 @@ const Index = () => {
             </div>
           )}
 
+          {screen === 'quiz' && !state.loading && !state.loadError && !currentQuestion && !state.isFinished && focusRequested && (
+            <section className="space-y-3 rounded-2xl border border-border bg-card p-5" role="status"><h2 className="font-bold">No primary-tagged questions available</h2><p className="text-sm text-muted-foreground">No broader topic questions were substituted. Try another concept or return to standard practice.</p><Button onClick={leaveFocus}>Standard practice</Button></section>
+          )}
           {screen === 'quiz' && !state.loading && currentQuestion && (
             <div className="max-w-lg mx-auto">
+              {focus && <p className="mb-3 text-center text-xs font-bold text-primary">Focused practice · {focus.concept.label}</p>}
               {diagnosticJourney && (
                 <p className="mb-3 text-center text-[11px] font-bold uppercase tracking-[0.16em] text-primary">
                   Placement diagnostic · {diagnosticJourney.label}
@@ -286,6 +316,7 @@ const Index = () => {
 
           {screen === 'results' && (
             <div className="max-w-lg mx-auto">
+              {focus&&<p className="mb-4 text-center text-sm font-semibold text-primary">Focused practice · {focus.concept.label}</p>}
               <QuizResults
                 score={state.score}
                 totalAnswered={state.totalAnswered}
@@ -297,11 +328,11 @@ const Index = () => {
                 missedQuestions={state.missedQuestions}
                 skippedQuestions={state.skippedQuestions}
                 onRestart={diagnosticJourney ? startJourneyDiagnostic : startQuiz}
-                onPracticeUnresolved={diagnosticJourney ? undefined : handlePracticeUnresolved}
+                onPracticeUnresolved={diagnosticJourney || focusRequested ? undefined : handlePracticeUnresolved}
                 onNewTopics={
                   diagnosticJourney
                     ? () => navigate(APP_PATHS.learn)
-                    : () => setScreen('home')
+                    : focusRequested ? leaveFocus : () => setScreen('home')
                 }
                 diagnosticJourneyId={diagnosticJourney?.id}
               />
