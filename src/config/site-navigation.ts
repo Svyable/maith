@@ -184,7 +184,8 @@ export const DISCOVERY_NAV_ITEMS = [
 export const EXTERNAL_LINKS = {
   alphabet: {
     id: 'alphabet',
-    url: 'https://geektome.lovable.app',
+    url: 'https://svyable.github.io/geek-to-me/',
+    name: 'Geek to Me',
     emoji: '🔤',
     navLabelKey: 'nav.alphabet',
     footerLabelKey: 'footer.alphabet',

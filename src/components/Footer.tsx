@@ -45,7 +45,7 @@ export function Footer() {
               className="px-3 py-2 rounded-lg text-sm text-muted-foreground hover:text-foreground hover:bg-secondary/50 transition-colors flex items-center gap-1.5"
             >
               <span className="text-xs">{alphabet.emoji}</span>
-              {t(alphabet.footerLabelKey)}
+              {alphabet.name} · {t(alphabet.footerLabelKey)}
             </motion.a>
           </nav>
         </div>
