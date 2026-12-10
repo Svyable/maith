@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { collatzStep, collatzOrbit, comparisonPair, firstIntersection, observeComparison, comparisonArtifact, firstDescent } from '@/domain/frontier/collatz';
+import { collatzStep, collatzOrbit, comparisonPair, firstIntersection, observeComparison, comparisonArtifact, firstDescent, verifyObservation } from '@/domain/frontier/collatz';
 import { COLLATZ_DOSSIER, PRINCIPIA_COMMIT } from '@/config/frontier';
 describe('Frontier Collatz', () => {
   it('computes exact ordinary Collatz paths and known stopping statistics', () => {
@@ -59,5 +59,27 @@ describe('reproducible frontier observations', () => {
     expect(firstDescent(collatzOrbit(10n))).toBe(1);
     expect(firstDescent(collatzOrbit(7n,1))).toBeNull();
     expect(firstDescent(collatzOrbit(1n))).toBeNull();
+  });
+});
+
+describe('frontier observation verification',()=>{
+  const fresh=()=>comparisonArtifact(observeComparison('adjacent',9007199254740993n,30));
+  it('recomputes exact bounded observations and is independent of key order',()=>{
+    const a=fresh();
+    expect(verifyObservation(a)).toEqual({valid:true,steps:a.left.steps+a.right.steps});
+    expect(verifyObservation(Object.fromEntries(Object.entries(a).reverse())).valid).toBe(true);
+  });
+  it('rejects altered steps, peaks, family, conditional metadata and forged claims',()=>{
+    const a=fresh();
+    expect(verifyObservation({...a,left:{...a.left,values:[...a.left.values.slice(0,-1),'1']}}).valid).toBe(false);
+    expect(verifyObservation({...a,right:{...a.right,peak:'0'}}).valid).toBe(false);
+    expect(verifyObservation({...a,family:'invalid'}).valid).toBe(false);
+    expect(verifyObservation({...a,condition:null}).valid).toBe(false);
+    expect(verifyObservation({...a,evidence:'certified'}).valid).toBe(false);
+    expect(verifyObservation({...a,meeting:{value:'0',leftSteps:0,rightSteps:0}}).valid).toBe(false);
+  });
+  it('fails closed on malformed or excessive inputs',()=>{
+    const a=fresh();
+    for(const input of [null,[],{}, {...a,parameter:'-1'}, {...a,parameter:'01'}, {...a,parameter:'1'.repeat(101)}, {...a,maxSteps:10001}, {...a,extra:true}])expect(verifyObservation(input).valid).toBe(false);
   });
 });
