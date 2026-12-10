@@ -99,8 +99,8 @@ export default function FormulaDetail() {
           {atlasUrl && <aside aria-label="Sister project Geek to Me" className="rounded-2xl border border-primary/25 bg-card/80 p-5">
             <p className="text-xs font-bold tracking-widest text-primary">SISTER PROJECT · GEEK TO ME</p>
             <h2 className="mt-2 font-display text-xl font-bold">Take this equation apart.</h2>
-            <p className="my-3 text-sm text-muted-foreground">Explore its interactive anatomy, history, people, experiments and available formal evidence.</p>
-            <a href={atlasUrl} className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">Explore the equation <ExternalLink className="h-4 w-4" aria-hidden="true"/></a>
+            <p className="my-3 text-sm text-muted-foreground">{page.slug === "normal-distribution-pdf" ? "Explore the standardized special case (μ = 0, σ = 1), including its connection to diffusion and random walks." : "Explore its interactive anatomy, history, people, experiments and available formal evidence."}</p>
+            <a href={atlasUrl} className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">{page.slug === "normal-distribution-pdf" ? "Explore the standard normal density" : "Explore the equation"} <ExternalLink className="h-4 w-4" aria-hidden="true"/></a>
           </aside>}
           <Suspense fallback={null}>
             <ReferencePracticeBacklinks referencePath={page.path} referenceLabel={eq.name} />

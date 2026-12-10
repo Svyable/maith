@@ -273,8 +273,8 @@ export const EQUATIONS: Equation[] = [
     subDomain: "Probability & Statistics",
     domainEmoji: "📐",
     significance:
-      "The bell curve that appears everywhere in nature, guaranteed by the Central Limit Theorem. Foundation of classical statistics, quality control, and scientific measurement. More than any other distribution, it characterizes natural variation.",
-    constants: "μ = mean, σ = standard deviation, e ≈ 2.718, π ≈ 3.14159",
+      "The Gaussian density models many measurement errors and aggregate fluctuations. For independent identically distributed variables with finite, nonzero variance, the classical central limit theorem gives convergence in distribution of standardized sums to a normal law. It does not imply that all natural observations are normally distributed.",
+    constants: "μ = mean, σ > 0 = standard deviation, x ∈ ℝ, e ≈ 2.718, π ≈ 3.14159",
     applications: "Statistics, quality control, finance, natural sciences, social sciences, measurement theory",
     beauty: 8,
     difficulty: "hard",
@@ -309,7 +309,7 @@ export const EQUATIONS: Equation[] = [
     subDomain: "Applied Mathematics",
     domainEmoji: "📐",
     significance:
-      "Decomposes any signal into its constituent frequencies. Arguably the most useful single mathematical tool in science and engineering, enabling analysis in frequency space. The FFT algorithm is one of the 20th century's most important computational discoveries.",
+      "Represents a function in frequency space. The displayed integral is absolutely convergent for integrable functions; the transform extends to square-integrable functions and, separately, tempered distributions. The FFT computes a discrete Fourier transform efficiently, not the continuous integral itself.",
     constants: "ξ = frequency variable, i = √−1, f(x) = time-domain function",
     applications: "MP3/JPEG compression, MRI imaging, spectroscopy, radio/WiFi, radar, machine learning",
     beauty: 9,
@@ -531,7 +531,7 @@ export const EQUATIONS: Equation[] = [
     subDomain: "Pure Mathematics",
     domainEmoji: "📐",
     significance:
-      "Connects the local geometry (curvature) of a surface to its global topology (Euler characteristic). One of the most profound theorems in geometry — it says topology constrains how a surface can curve. A landmark in the unification of geometry and topology.",
+      "Relates Gaussian curvature of a compact oriented Riemannian surface with smooth boundary (if present) to its Euler characteristic, using the induced boundary orientation. For piecewise smooth boundaries, corner-angle contributions must also be included. For closed surfaces the boundary term vanishes.",
     constants: "K = Gaussian curvature, κ_g = geodesic curvature, χ(M) = Euler characteristic",
     applications: "General relativity, differential geometry, computer graphics, topology, shape analysis",
     beauty: 9,
@@ -810,7 +810,7 @@ export const EQUATIONS: Equation[] = [
     subDomain: "Quantum Mechanics",
     domainEmoji: "⚛️",
     significance:
-      "The fundamental equation governing all non-relativistic quantum systems. Describes how the quantum state evolves in time. Replaced classical mechanics at the atomic scale and enabled the entire modern technology of semiconductors, lasers, and quantum computing.",
+      "Describes unitary time evolution of a closed nonrelativistic quantum system with an appropriate self-adjoint Hamiltonian. Open systems generally require a different description of reduced-state evolution. The equation underlies quantum models of atoms, materials and devices.",
     constants: "ℏ = h/2π ≈ 1.055×10⁻³⁴ J·s, Ψ = wavefunction, Ĥ = Hamiltonian operator",
     applications: "Semiconductors, transistors, lasers, MRI, quantum computing, atomic/molecular physics",
     beauty: 9,
@@ -998,7 +998,7 @@ export const EQUATIONS: Equation[] = [
     subDomain: "Classical Mechanics",
     domainEmoji: "⚛️",
     significance:
-      "The central equation of Lagrangian mechanics. Equivalent to Newton's laws but expressed via energy rather than force. Generalises to any coordinate system, enabling treatment of constraints elegantly. The basis of all modern theoretical physics.",
+      "A necessary stationarity condition for a differentiable action with fixed endpoint variations. For regular classical mechanical Lagrangians it recovers the equations of motion in generalized coordinates. Not every stationary path minimizes the action, and constraints require appropriate treatment.",
     constants: "ℒ = Lagrangian (T−V), q = generalised coordinate, q̇ = generalised velocity",
     applications: "Classical mechanics, optics, general relativity, quantum field theory, control theory, robotics",
     beauty: 9,
@@ -1938,7 +1938,7 @@ export const EQUATIONS: Equation[] = [
     subDomain: "Mechanical Engineering",
     domainEmoji: "⚙️",
     significance:
-      "Describes the deflection of slender beams under distributed loading. Foundation of structural engineering — used in the design of virtually every building, bridge, aircraft wing, and MEMS device. One of the most practically impactful PDEs in engineering.",
+      "Describes the deflection of slender beams under distributed loading. Foundation of structural engineering — used in the design of virtually every building, bridge, aircraft wing, and MEMS device. In this static one-dimensional form it is an ordinary differential equation.",
     constants:
       "E = Young's modulus (stiffness), I = second moment of area (cross-section), w(x) = deflection, q(x) = distributed load",
     applications: "Structural engineering, civil engineering, MEMS devices, aerospace structures, mechanical design",
@@ -2212,7 +2212,7 @@ export const EQUATIONS: Equation[] = [
     domainEmoji: "⚙️",
     significance:
       "Extends beam bending theory to 2D thin plates. Governs deflection of floors, aircraft skins, and MEMS membranes. The biharmonic operator ∇⁴ captures bending in both directions simultaneously.",
-    constants: "D = plate flexural rigidity = Eh³/12(1−ν²), w = transverse deflection, q = load, ∇⁴ = biharmonic",
+    constants: "D = plate flexural rigidity = Eh³/[12(1−ν²)], w = transverse deflection, q = load, ∇⁴ = biharmonic",
     applications: "Structural engineering, aerospace panels, microelectronics (MEMS), acoustic panels, FEA modelling",
     beauty: 6,
     difficulty: "hard",
@@ -2229,8 +2229,8 @@ export const EQUATIONS: Equation[] = [
     subDomain: "Condensed Matter & Applied",
     domainEmoji: "⚛️",
     significance:
-      "Describes how heat (or any diffusing quantity) spreads over time. The prototypical parabolic PDE. Motivated Fourier's entire series and transform theory. Appears in finance (Black-Scholes is a diffusion equation), biology, and materials science.",
-    constants: "u = temperature / concentration, α = diffusivity, ∇² = Laplacian, t = time",
+      "Models diffusion with constant positive diffusivity. Initial conditions and, on bounded domains, suitable boundary conditions determine the evolution. On the real line its fundamental solution is a Gaussian heat kernel. Related equations appear in biology, materials science and financial mathematics.",
+    constants: "u = temperature / concentration, α > 0 = constant diffusivity, ∇² = Laplacian, t = time",
     applications:
       "Heat transfer, Brownian motion, options pricing (Black-Scholes reduces to this), diffusion MRI, materials science",
     beauty: 8,
