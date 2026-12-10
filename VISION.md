@@ -162,3 +162,7 @@ This preserves the rigor already built into mAIth while creating a path from a s
 ## Mathematical Atlas
 
 The Human Knowledge Graph grows into the [Mathematical Atlas](./docs/mathematical-atlas.md): mathematical objects with typed, sourced relationships connecting definitions, people, results, formulas, applications, challenges and eventually proof artifacts, experiments and open problems. The existing mastery and topic registries remain canonical; reviewed assertions are distinct from recommendations and formal certification.
+
+## Frontier Atlas
+
+Collatz is the first living research dossier, connecting established mathematics, source-inspected reductions, open obligations, bounded experiments and repository research. See [Frontier Atlas contract](./docs/frontier-atlas.md). SOTA assessment and unresolved research are deliberately distinct.

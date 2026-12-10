@@ -94,6 +94,12 @@ export const ROUTE_SEO: Record<string, RouteSeo> = {
     indexable: true,
     schemaType: 'CollectionPage',
   },
+  [APP_PATHS.frontier]: {
+    title: 'Frontier Atlas — Collatz Conjecture | mAIth',
+    description: 'Explore the Collatz conjecture, sourced research leads, mathematical reductions and bounded orbit experiments.',
+    indexable: false,
+    schemaType: 'WebPage',
+  },
   [APP_PATHS.auth]: {
     title: 'Sign In | mAIth',
     description: 'Sign in to mAIth.',

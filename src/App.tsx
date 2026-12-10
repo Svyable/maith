@@ -25,6 +25,7 @@ const ThinkerDetail = lazy(() => import("./pages/ThinkerDetail"));
 const Vault = lazy(() => import("./pages/Vault"));
 const Bonafides = lazy(() => import("./pages/Bonafides"));
 const Learn = lazy(() => import("./pages/Learn"));
+const Frontier = lazy(() => import("./pages/Frontier"));
 const Onboarding = lazy(() => import("./pages/Onboarding"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
@@ -86,6 +87,7 @@ const App = () => (
                 <Route path={APP_PATHS.vault} element={<Vault />} />
                 <Route path={APP_PATHS.bonafides} element={<Bonafides />} />
                 <Route path={APP_PATHS.learn} element={<Learn />} />
+                <Route path={APP_PATHS.frontier} element={<Frontier />} />
                 <Route path={LEARN_ROUTE_PATTERNS.field} element={<Learn />} />
                 <Route path={LEARN_ROUTE_PATTERNS.topic} element={<Learn />} />
                 <Route path="*" element={<NotFound />} />

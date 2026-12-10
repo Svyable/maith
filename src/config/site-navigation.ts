@@ -17,6 +17,7 @@ export const APP_PATHS = {
   vault: '/vault',
   bonafides: '/bonafides',
   learn: '/learn',
+  frontier: '/frontier',
 } as const;
 
 export type AppRouteKey = keyof typeof APP_PATHS;
