@@ -14,6 +14,8 @@ const ReferencePracticeBacklinks = lazy(
   () => import('@/components/learn/ReferencePracticeBacklinks'),
 );
 
+const AtlasNeighborhood = lazy(() => import('@/components/thinkers/AtlasNeighborhood'));
+
 export default function ThinkerDetail() {
   const { thinkerSlug = '' } = useParams<{ thinkerSlug: string }>();
   const page = getThinkerReferencePage(thinkerSlug);
@@ -77,6 +79,10 @@ export default function ThinkerDetail() {
               </div>
             </section>
           )}
+
+          <Suspense fallback={null}>
+            <AtlasNeighborhood key={thinker.slug} thinkerSlug={thinker.slug} />
+          </Suspense>
 
           <Suspense fallback={null}>
             <ReferencePracticeBacklinks referencePath={page.path} referenceLabel={thinker.name} />

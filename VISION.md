@@ -158,3 +158,7 @@ The immediate sequence is:
 6. only then layer mentor and interactive experiences on top.
 
 This preserves the rigor already built into mAIth while creating a path from a strong quiz product to a universal system for intellectual mastery.
+
+## Mathematical Atlas
+
+The Human Knowledge Graph grows into the [Mathematical Atlas](./docs/mathematical-atlas.md): mathematical objects with typed, sourced relationships connecting definitions, people, results, formulas, applications, challenges and eventually proof artifacts, experiments and open problems. The existing mastery and topic registries remain canonical; reviewed assertions are distinct from recommendations and formal certification.
