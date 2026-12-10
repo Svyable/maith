@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "totals": {
-    "questions": 1192,
-    "standardQuestions": 1192,
+    "questions": 1204,
+    "standardQuestions": 1204,
     "vaultQuestions": 64,
     "glossaryTerms": 488,
     "thinkers": 657,
@@ -696,10 +696,10 @@
         "complex-analysis"
       ],
       "counts": {
-        "easy": 3,
-        "hard": 3,
+        "easy": 5,
+        "hard": 7,
         "sota": 3,
-        "total": 9
+        "total": 15
       }
     },
     {
@@ -817,10 +817,10 @@
         "differential-equations"
       ],
       "counts": {
-        "easy": 3,
-        "hard": 3,
+        "easy": 5,
+        "hard": 7,
         "sota": 3,
-        "total": 9
+        "total": 15
       }
     },
     {
