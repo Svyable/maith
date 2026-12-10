@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Network } from 'lucide-react';
+import { atlasBridgesForConcept, ATLAS_SOURCE_URL } from '@/config/concept-atlas-bridges';
 import { CONCEPTS, CONCEPT_MAP } from '@/config/concepts';
 import { TOPIC_MAP } from '@/config/constants';
 import { buildLearnTopicPath } from '@/config/site-navigation';
@@ -38,7 +39,7 @@ export default function TopicConceptMapSection({
             What mastery of {topicLabel} is built from
           </h2>
           <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
-            These concepts are the durable knowledge units behind mapped quiz evidence.
+            These concepts are the durable knowledge units behind mapped quiz evidence. Explore linked examples in the mathematical Atlas; these links are pedagogical context, not proof dependencies.
             Prerequisites show what to strengthen first when a later concept is blocking you.
           </p>
         </div>
@@ -109,6 +110,22 @@ export default function TopicConceptMapSection({
                 <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                   {concept.applications.join(' · ')}
                 </p>
+              </div>
+            )}
+            {atlasBridgesForConcept(concept.id).length > 0 && (
+              <div className="mt-4 border-t border-border pt-3">
+                <p className="text-xs font-bold text-primary">Explore in Geek to Me</p>
+                {atlasBridgesForConcept(concept.id).map(bridge=>(
+                  <div key={bridge.id} className="mt-2 rounded-lg border border-border p-3">
+                    <p className="text-xs font-semibold">{bridge.target.title} · {bridge.kind}</p>
+                    <p className="mt-1 text-xs text-muted-foreground">{bridge.scope}</p>
+                    <div className="mt-2 flex flex-wrap gap-3 text-xs font-semibold text-primary">
+                      <a className="underline underline-offset-4" href={bridge.objectHref}>Explore object ↗</a>
+                      <a className="underline underline-offset-4" href={bridge.graphHref}>Explore connections ↗</a>
+                    </div>
+                    <details className="mt-2 text-xs text-muted-foreground"><summary>Scope and pinned source</summary><p className="mt-1">{bridge.target.scope}</p><a href={ATLAS_SOURCE_URL} className="text-primary underline">Atlas source revision ↗</a></details>
+                  </div>
+                ))}
               </div>
             )}
           </article>
