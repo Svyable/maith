@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "totals": {
-    "questions": 1204,
-    "standardQuestions": 1204,
+    "questions": 1228,
+    "standardQuestions": 1228,
     "vaultQuestions": 64,
     "glossaryTerms": 488,
     "thinkers": 657,
@@ -997,10 +997,10 @@
         "formal-verification"
       ],
       "counts": {
-        "easy": 3,
-        "hard": 3,
+        "easy": 5,
+        "hard": 7,
         "sota": 3,
-        "total": 9
+        "total": 15
       }
     },
     {
@@ -1012,10 +1012,10 @@
         "functional-analysis"
       ],
       "counts": {
-        "easy": 3,
-        "hard": 3,
+        "easy": 5,
+        "hard": 7,
         "sota": 3,
-        "total": 9
+        "total": 15
       }
     },
     {
@@ -1072,10 +1072,10 @@
         "graph-theory"
       ],
       "counts": {
-        "easy": 3,
-        "hard": 3,
+        "easy": 5,
+        "hard": 7,
         "sota": 3,
-        "total": 9
+        "total": 15
       }
     },
     {
@@ -1357,10 +1357,10 @@
         "numerical-methods"
       ],
       "counts": {
-        "easy": 3,
-        "hard": 3,
+        "easy": 5,
+        "hard": 7,
         "sota": 3,
-        "total": 9
+        "total": 15
       }
     },
     {
