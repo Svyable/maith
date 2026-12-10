@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { collatzStep, collatzOrbit, comparisonPair, firstIntersection } from '@/domain/frontier/collatz';
+import { collatzStep, collatzOrbit, comparisonPair, firstIntersection, observeComparison, comparisonArtifact, firstDescent } from '@/domain/frontier/collatz';
 import { COLLATZ_DOSSIER, PRINCIPIA_COMMIT } from '@/config/frontier';
 describe('Frontier Collatz', () => {
   it('computes exact ordinary Collatz paths and known stopping statistics', () => {
@@ -28,5 +28,36 @@ describe('Frontier Collatz', () => {
     const claims = COLLATZ_DOSSIER.claims;
     expect(new Set(claims.map(c=>c.id)).size).toBe(claims.length);
     expect(claims.filter(c=>c.status==='source-inspected').every(c=>c.source.includes(PRINCIPIA_COMMIT)&&c.limit.toLowerCase().includes('independent'))).toBe(true);
+  });
+});
+
+describe('reproducible frontier observations', () => {
+  it('preserves every exact integer as decimal strings and can be replayed', () => {
+    const observation=observeComparison('profile214',9007199254740993n,30);
+    const artifact=JSON.parse(JSON.stringify(comparisonArtifact(observation)));
+    expect(artifact.parameter).toBe('9007199254740993');
+    expect(artifact.evidence).toBe('exact-bounded-observation');
+    for (const side of [artifact.left,artifact.right]) {
+      expect(side.values[0]).toBe(side.start);
+      expect(side.steps).toBe(side.values.length-1);
+      for(let i=1;i<side.values.length;i++) expect(collatzStep(BigInt(side.values[i-1])).toString()).toBe(side.values[i]);
+      expect(side.peak).toBe(side.values.reduce((a:string,b:string)=>BigInt(a)>BigInt(b)?a:b));
+    }
+    if(artifact.meeting) {
+      expect(artifact.left.values[artifact.meeting.leftSteps]).toBe(artifact.meeting.value);
+      expect(artifact.right.values[artifact.meeting.rightSteps]).toBe(artifact.meeting.value);
+    }
+  });
+  it('retains the conditional adjacent hypothesis and bounded non-meeting', () => {
+    const a=comparisonArtifact(observeComparison('adjacent',0n,0));
+    expect(a.condition).toContain('smaller-parent');
+    expect(a.meeting).toBeNull();
+    expect(a.left.reachedOne).toBe(false);
+    expect(a.maxSteps).toBe(0);
+  });
+  it('reports first descent only when observed', () => {
+    expect(firstDescent(collatzOrbit(10n))).toBe(1);
+    expect(firstDescent(collatzOrbit(7n,1))).toBeNull();
+    expect(firstDescent(collatzOrbit(1n))).toBeNull();
   });
 });

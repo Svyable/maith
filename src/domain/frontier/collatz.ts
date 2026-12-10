@@ -35,3 +35,42 @@ export function comparisonPair(family: 'profile214' | 'normal' | 'adjacent', k: 
   if (family === 'normal') return [16n + 216n*k, 3841n + 55296n*k];
   return [4525n + 6561n*k, 4526n + 6561n*k];
 }
+
+export type ComparisonFamily = Parameters<typeof comparisonPair>[0];
+export const FRONTIER_STEP_CAP = 2000;
+
+/** Exact bounded observation, never a claim of universal termination. */
+export function observeComparison(family: ComparisonFamily, k: bigint, maxSteps = FRONTIER_STEP_CAP) {
+  const [a,b] = comparisonPair(family,k);
+  const left = collatzOrbit(a,maxSteps), right = collatzOrbit(b,maxSteps);
+  const meeting = firstIntersection(left,right);
+  return { family,k,maxSteps,a,b,left,right,meeting };
+}
+
+export function comparisonArtifact(observation: ReturnType<typeof observeComparison>) {
+  const encode = (orbit: Orbit) => ({
+    values: orbit.values.map(String),
+    steps: orbit.values.length-1,
+    reachedOne: orbit.reachedOne,
+    peak: String(orbit.peak),
+  });
+  const {family,k,maxSteps,a,b,left,right,meeting} = observation;
+  return {
+    schemaVersion: 1,
+    problem: 'collatz',
+    map: 'ordinary-unaccelerated',
+    evidence: 'exact-bounded-observation',
+    family, parameter: String(k), maxSteps,
+    condition: family === 'adjacent' ? 'Research reduction requires the smaller-parent comparison hypothesis; this computation does not establish it.' : null,
+    left: { start:String(a), ...encode(left) },
+    right: { start:String(b), ...encode(right) },
+    meeting: meeting ? { ...meeting,value:String(meeting.value) } : null,
+    limitation: 'A finite observation is not a proof of universal termination or uniform coalescence.',
+  };
+}
+
+/** First index with value strictly below the start, or null within observed prefix. */
+export function firstDescent(orbit: Orbit): number | null {
+  const i=orbit.values.findIndex(n=>n<orbit.values[0]);
+  return i<0?null:i;
+}
