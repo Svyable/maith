@@ -1,5 +1,5 @@
 import { describe,expect,it } from 'vitest';
-import { relatedExperiments,EXPEDITION_START_URL } from '@/config/atlas-exploration';
+import { relatedExperiments,EXPEDITION_START_URL,INFINITY_EXPEDITION_URL } from '@/config/atlas-exploration';
 import { STANDARD_TOPICS } from '@/config/content-registry';
 
 describe('related Atlas explorations',()=>{
@@ -32,6 +32,9 @@ describe('related Atlas explorations',()=>{
       const params=new URLSearchParams(url.hash.split('?')[1]);
       expect([...params.keys()]).toEqual(['node']);
       expect(params.get('node')).toBe('object:'+row.objectId);
+      const reading = new URL(row.readingHref);
+      expect(reading.search).toBe('');
+      expect(reading.hash).toBe('#/library?object='+row.objectId);
     }
   });
   it('ignores empty or invalid results and never infers an unpracticed topic',()=>{
@@ -39,5 +42,6 @@ describe('related Atlas explorations',()=>{
     expect(relatedExperiments({'complex-analysis':{correct:0,total:0},'probability-stats':{correct:4,total:2},'differential-equations':{correct:-1,total:4}})).toEqual([]);
     expect(relatedExperiments({'complex-analysis':{correct:1,total:1}})).toHaveLength(1);
     expect(EXPEDITION_START_URL).toContain('#/atlas/euler-identity?lens=experiments');
+    expect(INFINITY_EXPEDITION_URL).toContain('#/atlas/euclidean-algorithm?lens=experiments');
   });
 });
