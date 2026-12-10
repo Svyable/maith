@@ -1,3 +1,4 @@
+import { AtlasExpeditionCard } from "./AtlasExploration";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { ExternalLink } from "lucide-react";
@@ -112,6 +113,8 @@ export function HomeScreen({ selectedTopics, onToggleTopic, selectedDifficulties
           </Button>
         </div>
       </section>
+
+      <AtlasExpeditionCard />
 
       <section aria-labelledby="discover-title" className="space-y-3 border-t border-border pt-7">
         <div>

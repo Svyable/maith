@@ -1,0 +1,29 @@
+import { describe,expect,it } from 'vitest';
+import { relatedExperiments,EXPEDITION_START_URL } from '@/config/atlas-exploration';
+import { STANDARD_TOPICS } from '@/config/content-registry';
+
+describe('related Atlas explorations',()=>{
+  it('prioritizes more observed missed answers, retains successful topics, and excludes unrelated topics',()=>{
+    const rows=relatedExperiments({
+      'complex-analysis':{correct:3,total:3},
+      'differential-equations':{correct:1,total:5},
+      'probability-stats':{correct:2,total:3},
+      'unrelated':{correct:0,total:10},
+    });
+    expect(rows.map(row=>row.topic)).toEqual(['differential-equations','probability-stats','complex-analysis']);
+    expect(rows.map(row=>row.objectId)).toEqual(['heat','standard-normal-density','euler-identity']);
+    for(const row of rows){
+      expect(STANDARD_TOPICS.some(topic=>topic.slug===row.topic)).toBe(true);
+      const url=new URL(row.href);
+      expect(url.origin).toBe('https://svyable.github.io');
+      expect(url.search).toBe('');
+      expect(url.hash).toBe('#/atlas/'+row.objectId+'?lens=experiments');
+    }
+  });
+  it('ignores empty or invalid results and never infers an unpracticed topic',()=>{
+    expect(relatedExperiments({})).toEqual([]);
+    expect(relatedExperiments({'complex-analysis':{correct:0,total:0},'probability-stats':{correct:4,total:2},'differential-equations':{correct:-1,total:4}})).toEqual([]);
+    expect(relatedExperiments({'complex-analysis':{correct:1,total:1}})).toHaveLength(1);
+    expect(EXPEDITION_START_URL).toContain('#/atlas/euler-identity?lens=experiments');
+  });
+});
