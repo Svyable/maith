@@ -189,7 +189,7 @@ export const functionalAnalysisQuestions: Question[] = [
   {
     id: 8113, topic: 'functional-analysis', difficulty: 'hard',
     question: 'The sequence of finite-support vectors $(1,1/2,\\ldots,1/n,0,\\ldots)$ is Cauchy in $\\ell^2$. Why does this not establish completeness of the finite-support subspace?',
-    options: ['Its limit in $\\ell^2$ has infinitely many nonzero coordinates', 'Its norms tend to infinity', 'Its coordinates never converge', 'It is eventually constant'],
+    options: ["Its limit has infinite support","Its norms diverge to infinity","Its coordinates fail to converge","Its terms are eventually constant"],
     correctIndex: 0,
     explanation: 'The squared tail is bounded by the convergent series $\\sum k^{-2}$. The limit has kth coordinate 1/k and belongs to $\\ell^2$, but not to the finite-support subspace. A complete ambient space may contain incomplete subspaces.',
     realWorld: 'Finite-dimensional truncation approximates infinite-dimensional models but does not contain all limits.',
@@ -211,7 +211,7 @@ export const functionalAnalysisQuestions: Question[] = [
   {
     id: 8115, topic: 'functional-analysis', difficulty: 'hard',
     question: 'Let $P$ be an orthogonal projection onto a closed subspace M of a Hilbert space. Which identity holds for every $m\\in M$?',
-    options: ['$\\|x-m\\|=\\|Px-m\\|$', '$\\|x-Px\\|=0$', '$\\|x-m\\|^2=\\|x-Px\\|^2+\\|Px-m\\|^2$', '$Px=m$'],
+    options: ["$\\|x-m\\|^2=\\|Px-m\\|^2-\\|x-Px\\|^2$","$\\|x-m\\|^2=\\|x-Px\\|^2-\\|Px-m\\|^2$","$\\|x-m\\|^2=\\|x-Px\\|^2+\\|Px-m\\|^2$","$\\|x-m\\|^2=2\\|x-Px\\|^2+\\|Px-m\\|^2$"],
     correctIndex: 2,
     explanation: 'The residual x-Px is orthogonal to M, while Px-m belongs to M. Pythagoras proves the identity and shows that Px uniquely minimizes distance to M.',
     realWorld: 'Least-squares approximation is orthogonal projection.',

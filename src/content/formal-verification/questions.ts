@@ -85,7 +85,7 @@ export const formalVerificationQuestions: Question[] = [
   {
     id: 186050, topic: 'formal-verification', difficulty: 'easy',
     question: 'Which evidence establishes $P\\land Q$ constructively?',
-    options: ['A proof of P alone', 'A proof of Q alone', 'A proof of either P or Q', 'A proof of P together with a proof of Q'],
+    options: ["A proof of P only","A proof of Q only","A proof of either proposition","A proof of each proposition"],
     correctIndex: 3,
     explanation: 'Conjunction introduction requires both components. Disjunction introduction only needs one component with its corresponding tag.',
     realWorld: 'Proof assistants check the structure of each logical construction.',
@@ -129,7 +129,7 @@ export const formalVerificationQuestions: Question[] = [
   {
     id: 186054, topic: 'formal-verification', difficulty: 'hard',
     question: 'Why is checking a proof of a formal theorem insufficient by itself to establish an informal conjecture?',
-    options: ['Proof checking cannot verify implications', 'Formal theorems never involve natural numbers', 'A proof must always use numerical experiments', 'The formal statement may differ from the intended conjecture or rely on unreviewed assumptions'],
+    options: ["The checker cannot validate implication elimination","The theorem cannot express arithmetic over integers","The proof must use experimental evidence","The specification or assumptions may not match"],
     correctIndex: 3,
     explanation: 'A checker validates the stated formal judgment under its environment. A separate review must establish faithful translation and acceptable assumptions. A correct proof of a weaker statement does not settle a stronger conjecture.',
     realWorld: 'Specification review is essential in formal mathematics and verified software.',
@@ -140,7 +140,7 @@ export const formalVerificationQuestions: Question[] = [
   {
     id: 186055, topic: 'formal-verification', difficulty: 'hard',
     question: 'Which statement follows from a checked proof of $P\\lor Q$ in a classical logic environment?',
-    options: ['At least one disjunct holds, but the proof need not provide an executable choice of which', 'Both P and Q hold', 'P necessarily holds', 'Neither holds unless separately tested'],
+    options: ["One or both hold; no executable choice is guaranteed","Both disjuncts must hold and be computably decidable","The first disjunct holds independently of the second","Neither disjunct holds until separately tested"],
     correctIndex: 0,
     explanation: 'Disjunction asserts that at least one alternative holds. In classical reasoning a proof may use excluded middle without providing a computable decision procedure. This differs from extracting constructive data.',
     realWorld: 'A classical proof of existence need not yield a practical algorithm.',

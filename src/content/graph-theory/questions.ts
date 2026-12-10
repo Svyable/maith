@@ -191,7 +191,7 @@ export const graphTheoryQuestions: Question[] = [
   {
     id: 8215, topic: 'graph-theory', difficulty: 'hard',
     question: 'Can a simple planar bipartite graph with 6 vertices and 9 edges exist if it is connected?',
-    options: ['No, because a simple planar bipartite graph with at least three vertices has at most $2V-4$ edges', 'Yes, all bipartite graphs are planar', 'Yes, because $9<3V-6$', 'No, because bipartite graphs must have an even number of edges'],
+    options: ["No; the bipartite planar edge bound is 8","Yes; the general planar edge bound is 12","Yes; bipartiteness alone guarantees planarity","No; every bipartite graph has even edge count"],
     correctIndex: 0,
     explanation: 'In a simple connected bipartite planar graph with at least three vertices, face boundary walks have length at least four. Thus $2E\\ge4F$. Euler\'s formula implies $E\\le2V-4=8$, contradicting nine. The ordinary planar bound is weaker.',
     realWorld: 'This rules out planar drawings of the utility graph $K_{3,3}$.',

@@ -154,7 +154,7 @@ export const numericalMethodsQuestions: Question[] = [
   },
   {
     id: 8410, topic: 'numerical-methods', difficulty: 'easy',
-    question: 'A continuous function satisfies $f(0)<0<f(1)$. After three bisection steps, what is the width of the remaining bracketing interval?',
+    question: 'A continuous function satisfies $f(0)<0<f(1)$. Assuming no exact root is found, after three bisection steps what is the remaining bracketing interval width?',
     options: ['1/3', '1/8', '1/6', '1/4'],
     correctIndex: 1,
     explanation: 'Each bisection halves the interval while retaining a sign change, unless an exact root is found earlier. Starting with width 1, three halvings give 1/8.',
