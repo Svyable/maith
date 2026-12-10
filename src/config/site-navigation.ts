@@ -48,6 +48,10 @@ export function buildTopicQuizHref(topicSlug: string): string {
   return `${APP_PATHS.home}?topic=${encodeURIComponent(topicSlug)}${QUIZ_SETUP_HASH}`;
 }
 
+export function buildConceptPracticeHref(conceptId:string):string {
+  return `${APP_PATHS.home}?concept=${encodeURIComponent(conceptId)}`;
+}
+
 export function buildFieldQuizHref(fieldSlug: string): string {
   return `${APP_PATHS.home}?field=${encodeURIComponent(fieldSlug)}${QUIZ_SETUP_HASH}`;
 }

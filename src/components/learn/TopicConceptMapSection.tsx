@@ -3,7 +3,7 @@ import { ArrowUpRight, Network } from 'lucide-react';
 import { atlasBridgesForConcept, ATLAS_SOURCE_URL } from '@/config/concept-atlas-bridges';
 import { CONCEPTS, CONCEPT_MAP } from '@/config/concepts';
 import { TOPIC_MAP } from '@/config/constants';
-import { buildLearnTopicPath } from '@/config/site-navigation';
+import { buildLearnTopicPath,buildConceptPracticeHref } from '@/config/site-navigation';
 
 function prerequisiteHref(conceptId: string, currentTopic: string): string | null {
   const concept = CONCEPT_MAP[conceptId];
@@ -65,6 +65,7 @@ export default function TopicConceptMapSection({
               </span>
             </div>
 
+            <Link className="mt-3 inline-flex rounded-lg border border-primary/30 px-3 py-2 text-xs font-semibold text-primary" to={buildConceptPracticeHref(concept.id)}>Practice this concept →</Link>
             {concept.prerequisites.length > 0 ? (
               <div className="mt-3">
                 <p className="text-[10px] font-bold uppercase tracking-wide text-muted-foreground">

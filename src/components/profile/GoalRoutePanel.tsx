@@ -2,7 +2,7 @@ import {useMemo,useState} from 'react';
 import {Link} from 'react-router-dom';
 import {CONCEPTS} from '@/config/concepts';
 import {TOPIC_MAP} from '@/config/content-registry';
-import {buildLearnTopicPath,buildTopicQuizHref} from '@/config/site-navigation';
+import {buildLearnTopicPath,buildTopicQuizHref,buildConceptPracticeHref} from '@/config/site-navigation';
 import {atlasBridgesForConcept} from '@/config/concept-atlas-bridges';
 import {planGoalRoute,REVIEW_INTERVAL_DAYS,type GoalStep,type RouteEvidence} from '@/domain/mastery/goal-route';
 import type {ConceptMastery} from '@/domain/mastery';
@@ -13,6 +13,7 @@ function StepLinks({step}:{step:GoalStep}){
   const topic=step.concept.topics.map(slug=>TOPIC_MAP[slug]).find(Boolean);
   const bridges=atlasBridgesForConcept(step.concept.id);
   return <div className="mt-2 flex flex-wrap gap-3 text-xs font-semibold text-primary">
+    <Link className="underline underline-offset-4" to={buildConceptPracticeHref(step.concept.id)}>Practice this concept →</Link>
     {topic&&<><Link className="underline underline-offset-4" to={buildLearnTopicPath(topic.field,topic.slug)}>Learn {topic.label} →</Link><Link className="underline underline-offset-4" to={buildTopicQuizHref(topic.slug)}>Practice related topic →</Link></>}
     {bridges.map(b=><a key={b.id} className="underline underline-offset-4" href={b.objectHref}>Explore {b.target.title} ↗</a>)}
   </div>;
@@ -37,7 +38,7 @@ export function GoalRoutePanel({mastery,unavailable=false}:{mastery:readonly Con
           <p className="mt-1 text-xs text-muted-foreground">{step.reason}{step.mastery?' '+step.mastery.independentCorrect+' independent correct / '+step.mastery.attempts+' recorded attempts.':''}</p>
           <StepLinks step={step}/>
         </li>)}</ol>
-        <p className="text-xs text-muted-foreground">Refresh suggestions use a transparent {REVIEW_INTERVAL_DAYS}-day heuristic, not a calibrated retention model. Topic practice is broader than an individual concept. External links contain public object IDs only.</p>
+        <p className="text-xs text-muted-foreground">Refresh suggestions use a transparent {REVIEW_INTERVAL_DAYS}-day heuristic, not a calibrated retention model. Focused practice uses primary-tagged questions only; topic practice is broader. External links contain public object IDs only.</p>
       </>}
     </>}
   </section>;
