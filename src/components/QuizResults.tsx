@@ -1,3 +1,4 @@
+import { AtlasResultsCard } from './AtlasExploration';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { LatexRenderer } from './LatexRenderer';
@@ -202,6 +203,8 @@ export function QuizResults({
           )}
         </div>
       </div>
+
+      {!thinkerMeta && <AtlasResultsCard topicBreakdown={topicBreakdown} />}
 
       {/* Difficulty breakdown */}
       {Object.keys(difficultyBreakdown).length > 0 && (
