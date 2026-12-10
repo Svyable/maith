@@ -37,6 +37,16 @@ describe('related Atlas explorations',()=>{
       expect(reading.hash).toBe('#/library?object='+row.objectId);
     }
   });
+  it('extends recommendations to five physics and dynamics topics with curated source destinations',()=>{
+    const ids = {"quantum-mechanics":"schrodinger","classical-mechanics":"gravitation","electromagnetism":"gauss","relativity":"mass-energy","nonlinear-dynamics":"logistic-map"};
+    const rows = relatedExperiments(Object.fromEntries(Object.keys(ids).map(topic=>[topic,{correct:1,total:2}])));
+    expect(rows).toHaveLength(5);
+    for(const row of rows){
+      expect(STANDARD_TOPICS.some(topic=>topic.slug===row.topic)).toBe(true);
+      expect(row.objectId).toBe(ids[row.topic as keyof typeof ids]);
+      expect(new URL(row.readingHref).hash).toBe('#/library?object='+row.objectId);
+    }
+  });
   it('ignores empty or invalid results and never infers an unpracticed topic',()=>{
     expect(relatedExperiments({})).toEqual([]);
     expect(relatedExperiments({'complex-analysis':{correct:0,total:0},'probability-stats':{correct:4,total:2},'differential-equations':{correct:-1,total:4}})).toEqual([]);
