@@ -13,6 +13,11 @@ const experiments = {
   'calculus': { title:'Connect differentiation and integration', objectId:'fundamental-calculus', description:'Investigate the fundamental theorem of calculus through its visual laboratory.' },
   'number-theory': { title:'Find greatest common divisors', objectId:'euclidean-algorithm', description:'Explore the Euclidean algorithm and its exact arithmetic.' },
   'stochastic-calculus': { title:'Follow Brownian diffusion', objectId:'brownian-marginal', description:'Investigate Gaussian marginals and the diffusion bridge; a marginal law alone does not specify a process.' },
+  "quantum-mechanics": {"title":"Explore wavefunction evolution","objectId":"schrodinger","description":"Investigate an illustrative Schrödinger equation model."},
+  "classical-mechanics": {"title":"Explore gravitational attraction","objectId":"gravitation","description":"Investigate Newtonian gravity within the model assumptions."},
+  "electromagnetism": {"title":"Explore electric flux","objectId":"gauss","description":"Investigate Gauss’s law in a symmetric electrostatic model."},
+  "relativity": {"title":"Explore mass and energy","objectId":"mass-energy","description":"Investigate rest energy and mass equivalence."},
+  "nonlinear-dynamics": {"title":"Explore the logistic map","objectId":"logistic-map","description":"Vary the parameter and investigate fixed points, cycles and irregular behavior."},
 } as const;
 
 type TopicBreakdown = Readonly<Record<string, { correct:number; total:number }>>;
