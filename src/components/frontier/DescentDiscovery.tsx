@@ -40,6 +40,13 @@ export default function DescentDiscovery() {
       <div className="grid gap-2 sm:grid-cols-2">{[{label:'B',arm:result.left},{label:'9B−1',arm:result.right}].map(({label,arm})=><div key={label} className="rounded-lg border p-3 text-sm"><p className="font-semibold">{label}</p><p className="break-all">{arm.values[0].toString()} → {arm.values[arm.values.length-1].toString()}</p><p>{arm.endpoint!==null?'Paid endpoint at step '+arm.steps:'No paid endpoint in '+(arm.values.length-1)+' observed steps'}</p></div>)}</div>
       <p role="status" className="text-sm font-medium">{result.found?'Both arithmetic witnesses found. The conditional payment theorem applies if its label premise holds.':'No two-arm witness found within this search. This does not refute the comparison.'}</p>
       <button type="button" onClick={download} className="rounded-lg border px-3 py-2 text-sm">Export exact candidate JSON</button>
+      {result.found&&<div className="rounded-lg border border-primary/25 p-3 space-y-2">
+        <h4 className="font-semibold text-sm">Request Lean verification</h4>
+        <p className="text-sm">Share the exported JSON with a Collatz repository maintainer. A maintainer can run the intake on the trusted main branch once the workflow is merged and enabled.</p>
+        <dl className="grid gap-1 text-xs font-mono break-all"><div>parameter: {result.k.toString()}</div><div>max_steps: {result.cap}</div></dl>
+        <div className="flex flex-wrap gap-3 text-sm"><a href="https://github.com/Svyable/collatz/actions/workflows/maith-descent-intake.yml" className="underline text-primary" target="_blank" rel="noreferrer">Open Lean intake workflow</a><a href="https://github.com/Svyable/collatz/blob/dbfeaede356b09ea38c94a50ecadfdf56b12f136/research/maith-intake/README.md" className="underline text-primary" target="_blank" rel="noreferrer">Verification instructions</a><a href="https://github.com/Svyable/collatz/pull/34" className="underline text-primary" target="_blank" rel="noreferrer">Intake implementation status</a></div>
+        <p className="text-xs text-muted-foreground">This link does not submit your data or run a job. The trusted workflow independently recomputes the candidate and audits the generated Lean proof. A passing receipt verifies the finite arithmetic and conditional comparison, not novelty or universal coverage.</p>
+      </div>}
     </div>}
     <label className="block text-sm font-medium">Replay a candidate JSON (local only)<input type="file" accept=".json,application/json" disabled={replaying} onChange={e=>{const f=e.currentTarget.files?.[0];e.currentTarget.value='';if(f)void replay(f);}} className="mt-1 block w-full text-sm"/></label>
     <p role="status" className="text-sm">{replaying?'Replaying…':message}</p>
