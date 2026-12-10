@@ -1,3 +1,8 @@
+import { shreeramAbhyankarQuestions } from "./shreeram-abhyankar";
+import { larsAhlforsQuestions } from "./lars-ahlfors";
+import { alexanderCraigAitkenQuestions } from "./alexander-craig-aitken";
+import { alcuinOfYorkQuestions } from "./alcuin-of-york";
+import { apolloniusOfPergaQuestions } from "./apollonius-of-perga";
 import { asgerAaboeQuestions } from "./asger-aaboe";
 // Nobel Laureates (additional batch 1)
 import { stevenWeinbergQuestions } from "./steven-weinberg";
@@ -795,6 +800,11 @@ import { albertGuQuestions } from "./albert-gu";
 import { triDaoQuestions } from "./tri-dao";
 
 export const allThinkerQuestions: Question[] = [
+  ...shreeramAbhyankarQuestions,
+  ...larsAhlforsQuestions,
+  ...alexanderCraigAitkenQuestions,
+  ...alcuinOfYorkQuestions,
+  ...apolloniusOfPergaQuestions,
   ...asgerAaboeQuestions,
   ...thomasGilbertQuestions,
   ...evgenyLifshitzQuestions,
