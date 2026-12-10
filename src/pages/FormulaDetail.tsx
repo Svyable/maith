@@ -5,7 +5,7 @@ import { SiteShell } from '@/components/layout/SiteShell';
 import { LatexRenderer } from '@/components/LatexRenderer';
 import { Badge } from '@/components/ui/badge';
 import { getFormulaReferencePage } from '@/config/formula-pages';
-import { geekAtlasUrl } from '@/config/geek-atlas';
+import { geekAtlasUrl, geekReadingUrl } from '@/config/geek-atlas';
 import { APP_PATHS } from '@/config/site-navigation';
 import NotFound from './NotFound';
 
@@ -20,6 +20,7 @@ export default function FormulaDetail() {
 
   const eq = page.equation;
   const atlasUrl = geekAtlasUrl(page.slug);
+  const readingUrl = geekReadingUrl(page.slug);
 
   return (
     <SiteShell>
@@ -101,6 +102,7 @@ export default function FormulaDetail() {
             <h2 className="mt-2 font-display text-xl font-bold">Take this equation apart.</h2>
             <p className="my-3 text-sm text-muted-foreground">{page.slug === "normal-distribution-pdf" ? "Explore the standardized special case (μ = 0, σ = 1), including its connection to diffusion and random walks." : "Explore its interactive anatomy, history, people, experiments and available formal evidence."}</p>
             <a href={atlasUrl} className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">{page.slug === "normal-distribution-pdf" ? "Explore the standard normal density" : "Explore the equation"} <ExternalLink className="h-4 w-4" aria-hidden="true"/></a>
+            {readingUrl && <a href={readingUrl} className="mt-3 flex w-fit items-center gap-2 rounded-xl border border-primary/30 px-4 py-2 text-sm font-semibold text-primary hover:bg-primary/10">Explore curated sources <ExternalLink className="h-4 w-4" aria-hidden="true"/></a>}
           </aside>}
           <Suspense fallback={null}>
             <ReferencePracticeBacklinks referencePath={page.path} referenceLabel={eq.name} />
