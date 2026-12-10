@@ -10,6 +10,7 @@ import { TopicHeatmap } from '@/components/TopicHeatmap';
 import { FieldStatsBar } from '@/components/FieldStatsBar';
 import { ProfileGamescapeStats } from '@/components/ProfileGamescapeStats';
 import { ThinkerBadgeWall } from '@/components/profile/ThinkerBadgeWall';
+import { GoalRoutePanel } from '@/components/profile/GoalRoutePanel';
 import { ConceptMasteryPanel } from '@/components/profile/ConceptMasteryPanel';
 import { useTheme } from '@/hooks/useTheme';
 import { useVaultProgress } from '@/hooks/useVaultProgress';
@@ -28,7 +29,7 @@ export default function Profile() {
   const { isDark, toggle: toggleTheme } = useTheme();
   const { totalUnlocked, totalEntries, clearance } = useVaultProgress();
   const { achievements } = useThinkerAchievements();
-  const { stats, topicStats, difficultyStats, conceptMastery, recentSessions, loading } = useProfileStats(user?.id);
+  const { stats, topicStats, difficultyStats, conceptMastery, recentSessions, loading, error: statsError } = useProfileStats(user?.id);
   const [editingName, setEditingName] = useState(false);
   const [editName, setEditName] = useState('');
 
@@ -195,6 +196,7 @@ export default function Profile() {
             difficultyStats={difficultyStats}
           />
 
+          <GoalRoutePanel mastery={conceptMastery} unavailable={Boolean(statsError)} />
           <ConceptMasteryPanel mastery={conceptMastery} />
 
           {/* Field-level overview */}
