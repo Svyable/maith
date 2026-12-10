@@ -49,3 +49,7 @@ Spec-first, definition-first, truth-first. Scan → spec → define → attack �
 ## mAIth implementation boundary
 
 Existing topic and concept registries, learning journeys, placement diagnostics and quiz evidence are the starting point. Keep `src/config/content-registry.ts`, `src/config/concepts.ts`, `src/config/learning-journeys.ts` and canonical routes authoritative. M2 should build on `src/config/atlas-exploration.ts` rather than introduce a second cross-link table; keep exact topic and concept mappings distinct. Pin a public Atlas snapshot for validation; do not add a runtime dependency to quiz scoring. M3 should use existing evidence before any schema change. AGENTS.md governs GitHub-only changes, validation, privacy and CI. No extra identity integration is approved by this charter.
+
+## Pinned companion-link validation
+
+`src/test/fixtures/geek-atlas-contract.json` is a test-only projection of Geek to Me's equation registry and reading relation registry at an immutable revision. It includes object IDs (the established `euler` → `euler-identity` route alias), scope notes, reading-list object IDs, and both source blob hashes. The contract tests cover formula, concept and six practice-topic links without a runtime network dependency. Refresh from both pinned source files when adding or changing an Atlas target; do not invent destination IDs or read from an unpinned live site inside CI. This fixture validates that links existed at the pinned revision, not live uptime or semantic equivalence.
