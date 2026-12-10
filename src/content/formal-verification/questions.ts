@@ -83,7 +83,7 @@ export const formalVerificationQuestions: Question[] = [
     hint: 'The proof guarantees the kernel can never crash, deadlock, or be exploited — mathematically.',
   },
   {
-    id: 186010, topic: 'formal-verification', difficulty: 'easy',
+    id: 186050, topic: 'formal-verification', difficulty: 'easy',
     question: 'Which evidence establishes $P\\land Q$ constructively?',
     options: ['A proof of P alone', 'A proof of Q alone', 'A proof of either P or Q', 'A proof of P together with a proof of Q'],
     correctIndex: 3,
@@ -94,7 +94,7 @@ export const formalVerificationQuestions: Question[] = [
     reviewedAt: '2026-12-10',
   },
   {
-    id: 186011, topic: 'formal-verification', difficulty: 'easy',
+    id: 186051, topic: 'formal-verification', difficulty: 'easy',
     question: 'Given proofs of $P\\to Q$ and P, what follows by implication elimination?',
     options: ['Q', '$Q\\to P$', '$\\neg P$', '$\\neg Q$'],
     correctIndex: 0,
@@ -105,7 +105,7 @@ export const formalVerificationQuestions: Question[] = [
     reviewedAt: '2026-12-10',
   },
   {
-    id: 186012, topic: 'formal-verification', difficulty: 'hard',
+    id: 186052, topic: 'formal-verification', difficulty: 'hard',
     question: 'A formal theorem states $\\forall n\\in\\mathbb N,\\ P(n)\\to Q(n)$. What is required to derive Q(7)?',
     options: ['Only the theorem\'s name', 'A proof of P(7)', 'A proof of Q(8)', 'A finite test of Q for n below 7'],
     correctIndex: 1,
@@ -116,7 +116,7 @@ export const formalVerificationQuestions: Question[] = [
     reviewedAt: '2026-12-10',
   },
   {
-    id: 186013, topic: 'formal-verification', difficulty: 'hard',
+    id: 186053, topic: 'formal-verification', difficulty: 'hard',
     question: 'To establish the original conjecture A by reducing it to a new obligation B, which implication is sufficient together with a proof of B?',
     options: ['$A\\to B$ only', '$\\neg B\\to A$ only', '$B\\to A$', '$A\\to\\neg B$'],
     correctIndex: 2,
@@ -127,7 +127,7 @@ export const formalVerificationQuestions: Question[] = [
     reviewedAt: '2026-12-10',
   },
   {
-    id: 186014, topic: 'formal-verification', difficulty: 'hard',
+    id: 186054, topic: 'formal-verification', difficulty: 'hard',
     question: 'Why is checking a proof of a formal theorem insufficient by itself to establish an informal conjecture?',
     options: ['Proof checking cannot verify implications', 'Formal theorems never involve natural numbers', 'A proof must always use numerical experiments', 'The formal statement may differ from the intended conjecture or rely on unreviewed assumptions'],
     correctIndex: 3,
@@ -138,7 +138,7 @@ export const formalVerificationQuestions: Question[] = [
     reviewedAt: '2026-12-10',
   },
   {
-    id: 186015, topic: 'formal-verification', difficulty: 'hard',
+    id: 186055, topic: 'formal-verification', difficulty: 'hard',
     question: 'Which statement follows from a checked proof of $P\\lor Q$ in a classical logic environment?',
     options: ['At least one disjunct holds, but the proof need not provide an executable choice of which', 'Both P and Q hold', 'P necessarily holds', 'Neither holds unless separately tested'],
     correctIndex: 0,
