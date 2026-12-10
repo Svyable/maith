@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "totals": {
-    "questions": 1174,
-    "standardQuestions": 1174,
+    "questions": 1192,
+    "standardQuestions": 1192,
     "vaultQuestions": 64,
     "glossaryTerms": 488,
     "thinkers": 657,
@@ -952,10 +952,10 @@
         "ergodic-theory"
       ],
       "counts": {
-        "easy": 5,
-        "hard": 5,
+        "easy": 6,
+        "hard": 10,
         "sota": 5,
-        "total": 15
+        "total": 21
       }
     },
     {
@@ -1222,10 +1222,10 @@
         "measure-theory"
       ],
       "counts": {
-        "easy": 5,
-        "hard": 5,
+        "easy": 7,
+        "hard": 9,
         "sota": 5,
-        "total": 15
+        "total": 21
       }
     },
     {
@@ -1297,10 +1297,10 @@
         "nonlinear-dynamics"
       ],
       "counts": {
-        "easy": 3,
-        "hard": 3,
+        "easy": 5,
+        "hard": 7,
         "sota": 3,
-        "total": 9
+        "total": 15
       }
     },
     {
