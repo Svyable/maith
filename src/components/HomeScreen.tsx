@@ -127,6 +127,13 @@ export function HomeScreen({ selectedTopics, onToggleTopic, selectedDifficulties
             </Button>
           ))}
           <Button variant="outline" asChild className="h-auto min-h-20 justify-start whitespace-normal p-3 text-left">
+            <a href="https://svyable.github.io/geek-to-me/#/library" target="_blank" rel="noopener noreferrer">
+              <span className="text-2xl" aria-hidden="true">📚</span>
+              <span className="min-w-0 flex-1"><span className="block font-bold">Library of Mathematics</span><span className="text-xs font-normal text-muted-foreground">Rare books, manuscripts, formal proofs and open-source repositories</span></span>
+              <ExternalLink className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </Button>
+          <Button variant="outline" asChild className="h-auto min-h-20 justify-start whitespace-normal p-3 text-left">
             <a href={alphabet.url} target="_blank" rel="noopener noreferrer">
               <span className="text-2xl" aria-hidden="true">{alphabet.emoji}</span>
               <span className="min-w-0 flex-1"><span className="block font-bold">{t(alphabet.discoveryTitleKey)}</span><span className="line-clamp-1 text-xs font-normal text-muted-foreground">{t(alphabet.discoverySubtitleKey)}</span></span>
