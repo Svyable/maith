@@ -3,12 +3,23 @@ import { Link } from 'react-router-dom';
 import { SiteShell } from '@/components/layout/SiteShell';
 import { APP_PATHS } from '@/config/site-navigation';
 import { COLLATZ_DOSSIER, PRINCIPIA_COMMIT } from '@/config/frontier';
-import { observeComparison, comparisonArtifact, firstDescent, FRONTIER_STEP_CAP } from '@/domain/frontier/collatz';
+import { observeComparison, comparisonArtifact, firstDescent, FRONTIER_STEP_CAP, verifyObservation, MAX_OBSERVATION_BYTES } from '@/domain/frontier/collatz';
 
 const labels = { 'established-result': 'Established result', 'source-inspected': 'Source inspected · not independently certified', 'open-obligation': 'Open obligation', 'research-link': 'Research repository' };
 export default function Frontier() {
   const [family, setFamily] = useState<'profile214' | 'normal' | 'adjacent'>('profile214');
   const [parameter, setParameter] = useState('0');
+  const [replay, setReplay] = useState('');
+  const [replaying,setReplaying] = useState(false);
+  async function replayFile(file: File) {
+    setReplaying(true);setReplay('');
+    try {
+      if(file.size>MAX_OBSERVATION_BYTES){setReplay('Rejected: file exceeds 2 MB.');return;}
+      const result=verifyObservation(JSON.parse(await file.text()));
+      setReplay(result.valid ? 'Replay matched: '+result.steps+' exact transitions and all observation metadata. This is not a conjecture proof.' : 'Rejected: '+result.reason);
+    } catch {setReplay('Rejected: could not read a valid JSON file.');}
+    finally {setReplaying(false);}
+  }
   const experiment = useMemo(() => {
     if (!/^\d{1,9}$/.test(parameter)) return null;
     return observeComparison(family, BigInt(parameter));
@@ -51,6 +62,7 @@ export default function Frontier() {
       </> : <p role="status">Enter an integer from 0 to 999,999,999.</p>}
       <p className="text-xs text-muted-foreground">An observed meeting proves coalescence for this pair only. No finite experiment certifies the universal conjecture. The adjacent family is relevant only with its stated smaller-parent hypothesis.</p>
     </section>
+    <section className="rounded-2xl border border-border bg-card p-5 space-y-3"><h2 className="text-xl font-bold">Replay an observation</h2><p className="text-sm text-muted-foreground">Open a previously downloaded JSON artifact to recompute both trajectories and verify every recorded field locally. The file stays on this device. Supports version 1 artifacts up to 2 MB, parameters up to 100 digits and at most 10,000 steps per orbit.</p><label className="block text-sm font-semibold">Observation JSON<input type="file" accept=".json,application/json" disabled={replaying} className="mt-2 block w-full text-sm" onChange={e=>{const file=e.currentTarget.files?.[0];e.currentTarget.value='';if(file)void replayFile(file);}}/></label><p role="status" className="text-sm break-words">{replaying?'Recomputing…':replay}</p></section>
     <section className="space-y-3"><h2 className="text-xl font-bold">Research dossier</h2><p className="text-xs text-muted-foreground break-all">Pinned Principia commit: {PRINCIPIA_COMMIT} · <a className="underline" href="https://github.com/PrincipiaMathOrg/collatz-low-clocks/pull/8">sync PR #8</a></p>
       {COLLATZ_DOSSIER.claims.map(claim=><article key={claim.id} className="rounded-2xl border border-border bg-card p-4 space-y-2"><p className="text-xs font-semibold text-primary">{labels[claim.status]}</p><h3 className="font-semibold">{claim.title}</h3><p className="text-sm">{claim.statement}</p><p className="text-sm text-muted-foreground">{claim.limit}</p><a className="text-sm underline text-primary" href={claim.source} target="_blank" rel="noreferrer">{claim.sourceLabel} ↗</a></article>)}
     </section>

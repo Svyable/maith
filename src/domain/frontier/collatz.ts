@@ -74,3 +74,31 @@ export function firstDescent(orbit: Orbit): number | null {
   const i=orbit.values.findIndex(n=>n<orbit.values[0]);
   return i<0?null:i;
 }
+
+export const MAX_OBSERVATION_BYTES = 2_000_000;
+type ReplayResult = { valid: true; steps: number } | { valid: false; reason: string };
+/** Recompute the entire bounded observation, including metadata and meeting indices.
+ * Reject unknown families, oversized parameters and unsupported schemas before arithmetic. */
+export function verifyObservation(value: unknown): ReplayResult {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return {valid:false,reason:'Expected a JSON observation object.'};
+  const input=value as Record<string,unknown>;
+  if(input.schemaVersion!==1 || input.problem!=='collatz' || input.map!=='ordinary-unaccelerated' || input.evidence!=='exact-bounded-observation') return {valid:false,reason:'Unsupported observation schema or evidence type.'};
+  const family=input.family;
+  if(family!=='profile214'&&family!=='normal'&&family!=='adjacent') return {valid:false,reason:'Unknown comparison family.'};
+  if(typeof input.parameter!=='string'||! /^(0|[1-9][0-9]{0,99})$/.test(input.parameter)) return {valid:false,reason:'Expected a canonical nonnegative decimal parameter of at most 100 digits.'};
+  const cap=input.maxSteps;
+  if(typeof cap!=='number'||!Number.isInteger(cap)||cap<0||cap>10000) return {valid:false,reason:'Unsupported step cap.'};
+  const expected=comparisonArtifact(observeComparison(family,BigInt(input.parameter),cap));
+  // Compare the expected schema by keys, independent of JSON property order. Recursion
+  // is bounded by the expected schema and never traverses unknown supplied subtrees.
+  function matches(actual:unknown, reference:unknown):boolean {
+    if(reference===null||typeof reference!=='object') return actual===reference;
+    if(Array.isArray(reference)) return Array.isArray(actual)&&actual.length===reference.length&&reference.every((v,i)=>matches(actual[i],v));
+    if(!actual||typeof actual!=='object'||Array.isArray(actual))return false;
+    const a=actual as Record<string,unknown>, b=reference as Record<string,unknown>;
+    const keys=Object.keys(b);
+    return Object.keys(a).length===keys.length&&keys.every(k=>Object.prototype.hasOwnProperty.call(a,k)&&matches(a[k],b[k]));
+  }
+  if(!matches(input,expected))return {valid:false,reason:'Replay differs from the supplied observation (trajectory or metadata).'};
+  return {valid:true,steps:expected.left.steps+expected.right.steps};
+}
