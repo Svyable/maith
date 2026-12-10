@@ -24,6 +24,7 @@ export const GEEK_READING_FORMULAS = [
   'eulers-identity', 'fourier-transform', 'diffusion-equation-heat-equation',
   'normal-distribution-pdf', 'newtons-law-of-universal-gravitation',
   'mass-energy-equivalence', 'einstein-field-equations', 'euler-lagrange-equation',
+  'schrodinger-equation', 'pythagorean-theorem', 'fundamental-theorem-of-calculus', 'cantors-diagonal-argument',
 ] as const satisfies readonly (keyof typeof GEEK_ATLAS_FORMULAS)[];
 
 export function geekReadingUrl(slug: string): string | undefined {

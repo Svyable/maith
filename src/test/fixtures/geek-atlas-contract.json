@@ -1,0 +1,151 @@
+{
+  "sourceRevision": "3ec29dd9660b80f548531457f7f9405ac1fc554c",
+  "registryBlob": "d0e3a6906baa82da98d4731e6c1f283f3cdaa05e",
+  "readingBlob": "d6abf93decd56955ac3a625257873dff17d4f83a",
+  "objects": [
+    {
+      "id": "ampere",
+      "scope": "Magnetostatic SI form; time-dependent fields require Maxwell's displacement-current term."
+    },
+    {
+      "id": "boltzmann",
+      "scope": "Microcanonical form, for equally probable accessible microstates."
+    },
+    {
+      "id": "brownian-marginal",
+      "scope": "B starts at zero; a marginal law alone does not characterize the full stochastic process."
+    },
+    {
+      "id": "cantor-diagonal",
+      "scope": "For a list (a_n) of functions ℕ→{0,1}; the finite interactive display illustrates the construction, not an exhaustive infinite check."
+    },
+    {
+      "id": "comparison-514",
+      "scope": "Definition in the linked manuscript. Comparison functions need no regularity; denominators are eventually positive."
+    },
+    {
+      "id": "completing-square",
+      "scope": "Identity for real x,b; medieval rhetorical and geometric methods differed from this modern notation."
+    },
+    {
+      "id": "dominating-number",
+      "scope": "Standard definition of the dominating number on Baire space, as used in the linked formal statement."
+    },
+    {
+      "id": "einstein-field",
+      "scope": "Tensor equation in general relativity; conventions for curvature and metric signs vary."
+    },
+    {
+      "id": "euclidean-algorithm",
+      "scope": "Positive integers a,b; stop when the second argument is zero and return the first."
+    },
+    {
+      "id": "euler-identity",
+      "scope": "An exact mathematical identity, obtained from Euler's formula at angle pi."
+    },
+    {
+      "id": "euler-lagrange",
+      "scope": "For a smooth Lagrangian and fixed-endpoint variations; one equation per generalized coordinate."
+    },
+    {
+      "id": "euler-prime-product",
+      "scope": "Absolute convergence for complex s with Re(s)>1; not an assertion of convergence in the critical strip."
+    },
+    {
+      "id": "eventual-domination",
+      "scope": "Contextual mathematical definition; the displayed notation is not a new theorem."
+    },
+    {
+      "id": "faraday",
+      "scope": "Differential SI form."
+    },
+    {
+      "id": "fourier",
+      "scope": "Convention with frequency ξ and exponential −2πi xξ; ordinary integral for integrable functions."
+    },
+    {
+      "id": "fundamental-calculus",
+      "scope": "a≤b, f continuous on [a,b], F differentiable with F'=f (one-sided at endpoints as needed)."
+    },
+    {
+      "id": "gauss",
+      "scope": "Differential form in SI units."
+    },
+    {
+      "id": "gravitation",
+      "scope": "Newtonian point masses, or non-overlapping spherically symmetric bodies."
+    },
+    {
+      "id": "growth-theorem",
+      "scope": "The manuscript and Lean proof are linked at a pinned revision. This explains the sustained-comparison threshold; it is not a new proof check in the browser or a claim of priority."
+    },
+    {
+      "id": "heat",
+      "scope": "Constant thermal diffusivity, no source term."
+    },
+    {
+      "id": "logistic-fixed-point",
+      "scope": "The open interval follows from the strict derivative criterion; the endpoints require separate analysis."
+    },
+    {
+      "id": "logistic-lyapunov",
+      "scope": "The asymptotic exponent requires a limit when it exists; a finite positive estimate does not prove chaos."
+    },
+    {
+      "id": "logistic-map",
+      "scope": "For 0≤r≤4 and x₀∈[0,1]. This discrete map is not the continuous logistic differential equation."
+    },
+    {
+      "id": "mass-energy",
+      "scope": "Rest-energy relation. The energy of a moving body also depends on momentum."
+    },
+    {
+      "id": "maximum-modulus",
+      "scope": "Contextual mathematical definition; the displayed notation is not a new theorem."
+    },
+    {
+      "id": "pythagorean-theorem",
+      "scope": "Right triangle in Euclidean geometry; modern symbolic notation is not an ancient transcription."
+    },
+    {
+      "id": "real-line-heat-kernel",
+      "scope": "α>0, t>0, x∈ℝ; the initial condition is a unit point mass in the distributional sense, not a periodic ring."
+    },
+    {
+      "id": "schrodinger",
+      "scope": "Time-dependent Schrödinger equation; the operator domain and physical system matter."
+    },
+    {
+      "id": "standard-normal-density",
+      "scope": "x is real; this density is not a probability at a single point."
+    }
+  ],
+  "readingObjectIds": [
+    "ampere",
+    "brownian-marginal",
+    "cantor-diagonal",
+    "completing-square",
+    "einstein-field",
+    "euclidean-algorithm",
+    "euler-identity",
+    "euler-lagrange",
+    "euler-prime-product",
+    "eventual-domination",
+    "faraday",
+    "fourier",
+    "fundamental-calculus",
+    "gauss",
+    "gravitation",
+    "growth-theorem",
+    "heat",
+    "logistic-fixed-point",
+    "logistic-lyapunov",
+    "logistic-map",
+    "mass-energy",
+    "maximum-modulus",
+    "pythagorean-theorem",
+    "real-line-heat-kernel",
+    "schrodinger",
+    "standard-normal-density"
+  ]
+}
