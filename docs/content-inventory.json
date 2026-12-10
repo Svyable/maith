@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "totals": {
-    "questions": 1171,
-    "standardQuestions": 1171,
+    "questions": 1174,
+    "standardQuestions": 1174,
     "vaultQuestions": 64,
     "glossaryTerms": 488,
     "thinkers": 657,
@@ -394,10 +394,10 @@
         "abstract-algebra"
       ],
       "counts": {
-        "easy": 6,
-        "hard": 6,
+        "easy": 7,
+        "hard": 8,
         "sota": 6,
-        "total": 18
+        "total": 21
       }
     },
     {
