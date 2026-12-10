@@ -20,6 +20,20 @@ describe('related Atlas explorations',()=>{
       expect(url.hash).toBe('#/atlas/'+row.objectId+'?lens=experiments');
     }
   });
+  it('offers exact foundation and probability graph bridges without transferring results',()=>{
+    const rows=relatedExperiments({'calculus':{correct:1,total:2},'number-theory':{correct:0,total:3},'stochastic-calculus':{correct:1,total:1}});
+    expect(rows.map(row=>row.objectId)).toEqual(['euclidean-algorithm','fundamental-calculus','brownian-marginal']);
+    for(const row of rows){
+      expect(STANDARD_TOPICS.some(topic=>topic.slug===row.topic)).toBe(true);
+      const url=new URL(row.graphHref);
+      expect(url.origin).toBe('https://svyable.github.io');
+      expect(url.search).toBe('');
+      expect(url.hash.split('?')[0]).toBe('#/universe');
+      const params=new URLSearchParams(url.hash.split('?')[1]);
+      expect([...params.keys()]).toEqual(['node']);
+      expect(params.get('node')).toBe('object:'+row.objectId);
+    }
+  });
   it('ignores empty or invalid results and never infers an unpracticed topic',()=>{
     expect(relatedExperiments({})).toEqual([]);
     expect(relatedExperiments({'complex-analysis':{correct:0,total:0},'probability-stats':{correct:4,total:2},'differential-equations':{correct:-1,total:4}})).toEqual([]);
