@@ -98,6 +98,11 @@ function LearningHub() {
         </p>
       </section>
 
+      <Link to={APP_PATHS.frontier} className="mb-6 block rounded-2xl border border-primary/30 bg-card p-5 hover:border-primary">
+        <p className="text-xs font-bold uppercase tracking-widest text-primary">Frontier Atlas</p>
+        <h2 className="mt-1 text-lg font-bold">Collatz: explore an unsolved problem</h2>
+        <p className="mt-1 text-sm text-muted-foreground">Read the research dossier, compare orbits and inspect the remaining proof obligations.</p>
+      </Link>
       <Suspense fallback={null}>
         <LearningJourneySection />
       </Suspense>

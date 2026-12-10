@@ -1,0 +1,50 @@
+import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { SiteShell } from '@/components/layout/SiteShell';
+import { APP_PATHS } from '@/config/site-navigation';
+import { COLLATZ_DOSSIER, PRINCIPIA_COMMIT } from '@/config/frontier';
+import { collatzOrbit, comparisonPair, firstIntersection } from '@/domain/frontier/collatz';
+
+const labels = { 'established-result': 'Established result', 'source-inspected': 'Source inspected · not independently certified', 'open-obligation': 'Open obligation', 'research-link': 'Research repository' };
+export default function Frontier() {
+  const [family, setFamily] = useState<'profile214' | 'normal' | 'adjacent'>('profile214');
+  const [parameter, setParameter] = useState('0');
+  const experiment = useMemo(() => {
+    if (!/^\d{1,9}$/.test(parameter)) return null;
+    const [a,b] = comparisonPair(family, BigInt(parameter));
+    const left = collatzOrbit(a), right = collatzOrbit(b);
+    return { a,b,left,right, meeting: firstIntersection(left,right) };
+  }, [family,parameter]);
+  return <SiteShell><main className="relative z-10 flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
+    <nav className="text-xs text-muted-foreground"><Link to={APP_PATHS.learn} className="underline">Practice Library</Link> / Frontier Atlas</nav>
+    <header className="rounded-3xl border border-primary/30 bg-card p-6 space-y-3">
+      <p className="text-xs font-bold uppercase tracking-widest text-primary">Frontier 001 · Number theory</p>
+      <h1 className="font-display text-3xl font-bold">{COLLATZ_DOSSIER.title}</h1>
+      <p className="text-sm font-semibold text-amber-500">Open problem · research snapshot {COLLATZ_DOSSIER.reviewedAt}</p>
+      <p>{COLLATZ_DOSSIER.statement}</p>
+      <p className="font-mono text-sm">Even n → n / 2 · Odd n → 3n + 1</p>
+      <p className="text-sm text-muted-foreground">Frontier is about unresolved mathematics, not simply harder quiz questions.</p>
+    </header>
+    <section aria-label="Collatz orbit laboratory" className="rounded-2xl border border-border bg-card p-5 space-y-4">
+      <h2 className="text-xl font-bold">Orbit laboratory</h2>
+      <p className="text-sm text-muted-foreground">Compare two exact integer trajectories using the ordinary map. Each run stops at 1 or after 2,000 steps.</p>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <label className="text-sm">Comparison family<select className="mt-1 block w-full bg-background border rounded-lg p-2" value={family} onChange={e => setFamily(e.target.value as typeof family)}>
+          <option value="profile214">Profile (2;1,4)</option><option value="normal">Normal form</option><option value="adjacent">Adjacent integers (conditional reduction)</option>
+        </select></label>
+        <label className="text-sm">Nonnegative parameter k or j<input className="mt-1 block w-full bg-background border rounded-lg p-2" inputMode="numeric" value={parameter} onChange={e=>setParameter(e.target.value)} maxLength={9}/></label>
+      </div>
+      {experiment ? <>
+        <div className="grid gap-2 sm:grid-cols-2">{[[experiment.a, experiment.left],[experiment.b, experiment.right]].map(([start,orbit],i)=>{
+          const n = start as bigint; const o = orbit as typeof experiment.left;
+          return <div key={i} className="rounded-xl border border-border p-3"><p className="text-xs text-muted-foreground">Start</p><p className="font-mono text-lg break-all">{n.toString()}</p><p className="text-sm">{o.values.length-1} steps · {o.reachedOne ? 'reached 1' : 'step cap reached'}</p><p className="text-xs break-all">Peak: {o.peak.toString()}</p><p className="mt-2 text-xs break-all">{o.values.slice(0,18).map(String).join(' → ')}{o.values.length>18?' → …':''}</p></div>;
+        })}</div>
+        <p role="status" className="text-sm font-medium">{experiment.meeting ? 'Observed common point: '+experiment.meeting.value.toString()+' (left step '+experiment.meeting.leftSteps+', right step '+experiment.meeting.rightSteps+')' : 'No common point found within these step bounds.'}</p>
+      </> : <p role="status">Enter an integer from 0 to 999,999,999.</p>}
+      <p className="text-xs text-muted-foreground">An observed meeting proves coalescence for this pair only. No finite experiment certifies the universal conjecture. The adjacent family is relevant only with its stated smaller-parent hypothesis.</p>
+    </section>
+    <section className="space-y-3"><h2 className="text-xl font-bold">Research dossier</h2><p className="text-xs text-muted-foreground break-all">Pinned Principia commit: {PRINCIPIA_COMMIT} · <a className="underline" href="https://github.com/PrincipiaMathOrg/collatz-low-clocks/pull/8">sync PR #8</a></p>
+      {COLLATZ_DOSSIER.claims.map(claim=><article key={claim.id} className="rounded-2xl border border-border bg-card p-4 space-y-2"><p className="text-xs font-semibold text-primary">{labels[claim.status]}</p><h3 className="font-semibold">{claim.title}</h3><p className="text-sm">{claim.statement}</p><p className="text-sm text-muted-foreground">{claim.limit}</p><a className="text-sm underline text-primary" href={claim.source} target="_blank" rel="noreferrer">{claim.sourceLabel} ↗</a></article>)}
+    </section>
+  </main></SiteShell>;
+}
