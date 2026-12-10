@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { DESCENT_ROWS, DESCENT_SOURCE } from '@/config/frontier-descent';
 import { DESCENT_QUESTIONS, replayDescent } from '@/domain/frontier/descent';
+import DescentDiscovery from './DescentDiscovery';
 
 export default function DescentLesson() {
   const [index,setIndex] = useState(0);
@@ -25,6 +26,7 @@ export default function DescentLesson() {
       {DESCENT_QUESTIONS.map((q,i)=><fieldset key={q.prompt} className="rounded-xl border border-border p-3 space-y-2"><legend className="px-1 text-sm font-semibold">{i+1}. {q.prompt}</legend>{q.options.map((option,j)=><label className="flex gap-2 items-start text-sm cursor-pointer" key={option}><input className="mt-1" type="radio" name={'descent-q-'+i} checked={answers[i]===j} onChange={()=>setAnswers(prev=>({...prev,[i]:j}))}/><span>{option}</span></label>)}{answers[i]!==undefined&&<p role="status" className="text-sm">{answers[i]===q.correct?'Correct. ':'Try again. '}{q.explanation}</p>}</fieldset>)}
       <button type="button" onClick={()=>setAnswers({})} className="rounded-lg border px-3 py-2 text-sm">Reset challenge</button>
     </div>
+    <DescentDiscovery />
     <p className="text-xs text-muted-foreground">Research boundary: no proof of exhaustive sparse residual coverage, no uniform clock bound, and no proof of the full Collatz conjecture. Results are local practice, not stored mastery evidence.</p>
   </section>;
 }
