@@ -6,6 +6,7 @@ import { getLocale } from '@/i18n';
 // When a field gets translated, move it to a folder with en.ts / es.ts etc.
 // Both patterns are valid and coexist cleanly.
 import { mathTerms } from './math';
+import { squareClockAndHarmonicTerms } from './square-clock-harmonics';
 import { physicsTerms } from './physics';
 import { csTerms } from './cs';
 import { economicsTerms } from './economics';
@@ -59,6 +60,7 @@ function getLocalizedFieldTerms(field: string): GlossaryTerm[] {
 // ── Static (single-locale) terms ────────────────────────────
 const STATIC_TERMS: GlossaryTerm[] = [
   ...mathTerms,
+  ...squareClockAndHarmonicTerms,
   ...physicsTerms,
   ...csTerms,
   ...economicsTerms,
