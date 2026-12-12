@@ -3,7 +3,7 @@ export const CONTENT_COUNTS = {
   "questions": 1228,
   "standardQuestions": 1228,
   "vaultQuestions": 64,
-  "glossaryTerms": 488,
+  "glossaryTerms": 493,
   "thinkers": 657,
   "vaultEntries": 74,
   "equations": 480
