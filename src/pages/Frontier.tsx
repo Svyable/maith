@@ -1,4 +1,5 @@
 import { lazy, Suspense, useMemo, useState } from 'react';
+const ProofMap = lazy(() => import('@/components/frontier/ProofMap'));
 const DescentLesson = lazy(() => import('@/components/frontier/DescentLesson'));
 import { Link } from 'react-router-dom';
 import { SiteShell } from '@/components/layout/SiteShell';
@@ -43,6 +44,7 @@ export default function Frontier() {
       <p className="font-mono text-sm">Even n → n / 2 · Odd n → 3n + 1</p>
       <p className="text-sm text-muted-foreground">Frontier is about unresolved mathematics, not simply harder quiz questions.</p>
     </header>
+    <Suspense fallback={null}><ProofMap /></Suspense>
     <section aria-label="Collatz orbit laboratory" className="rounded-2xl border border-border bg-card p-5 space-y-4">
       <h2 className="text-xl font-bold">Orbit laboratory</h2>
       <p className="text-sm text-muted-foreground">Compare two exact integer trajectories using the ordinary map. Each run stops at 1 or after {FRONTIER_STEP_CAP.toLocaleString('en-US')} steps.</p>
