@@ -11,7 +11,7 @@ export const squareClockAndHarmonicTerms: GlossaryTerm[] = [
     field: 'math',
     topic: 'number-theory',
     term: 'Perfect Squares',
-    definition: 'A perfect square is $n^2=n\\cdot n$ for an integer $n$. The first twelve positive squares are $1,4,9,16,25,36,49,64,81,100,121,144$. After $13^2=169$ comes $14^2=196$, then $15^2=225$ and $16^2=256$. They are an arithmetic sequence of values, not acoustic frequencies.',
+    definition: 'A perfect square is $n^2=n\\cdot n$ for an integer $n$. The first twelve positive squares are $1,4,9,16,25,36,49,64,81,100,121,144$. After $13^2=169$ comes $14^2=196$, then $15^2=225$ and $16^2=256$. These are numerical squares, not acoustic frequencies.',
     example: 'A square tiled with 12 rows and 12 columns contains 144 unit tiles.',
     formula: '$s(n)=n^2$',
     latex: 's(n)=n^2',
